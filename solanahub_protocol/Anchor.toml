@@ -12,7 +12,7 @@ solanahub_protocol = "4JFu4JaG1QxThVWygv7HbXnfuD3BnUSom9Mc5agLBfFH"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "localnet"
+cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
