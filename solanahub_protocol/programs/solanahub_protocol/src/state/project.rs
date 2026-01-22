@@ -1,22 +1,21 @@
-use crate::constants::*;
 use anchor_lang::prelude::*;
 
 #[account]
 #[derive(InitSpace)]
 pub struct Project {
-    #[max_len(MAX_ID_LENGTH)]
-    pub project_id: String,
+    pub project_id: u64,
     pub client: Pubkey,
     pub freelancer: Pubkey,
-    #[max_len(MAX_TITLE_LENGTH)]
+    #[max_len(128)]
     pub title: String,
-    #[max_len(MAX_DESC_HASH_LENGTH)]
-    pub description_hash: String,
+    #[max_len(32)]
+    pub description_hash: [u8; 32],
     pub total_budget: u64,
-    pub allocated_budget: u64, // Track sum of milestone amounts
+    pub milestone_count: u8,
     pub status: ProjectStatus,
-    pub deadline: i64,
     pub created_at: i64,
+    pub deadline: i64,
+    pub category: u8,
     pub bump: u8,
 }
 

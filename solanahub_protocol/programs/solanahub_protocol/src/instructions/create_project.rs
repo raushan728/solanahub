@@ -1,76 +1,75 @@
-use crate::constants::*;
 use crate::errors::ErrorCode;
-use crate::state::*;
+use crate::events::ProjectCreatedEvent;
+use crate::state::{GlobalState, Project, ProjectStatus};
 use anchor_lang::prelude::*;
 
-pub fn create_project(
+#[derive(Accounts)]
+pub struct CreateProject<'info> {
+    #[account(mut)]
+    pub global_state: Account<'info, GlobalState>,
+
+    #[account(
+        init,
+        payer = client,
+        space = 8 + Project::INIT_SPACE,
+        seeds = [b"project", (global_state.total_projects + 1).to_le_bytes().as_ref()],
+        bump
+    )]
+    pub project: Account<'info, Project>,
+
+    #[account(mut)]
+    pub client: Signer<'info>,
+
+    pub system_program: Program<'info, System>,
+}
+
+pub fn handler_create_project(
     ctx: Context<CreateProject>,
-    project_id: String,
     title: String,
-    description_hash: String,
+    description_hash: [u8; 32],
     total_budget: u64,
+    milestone_count: u8,
     deadline: i64,
-    freelancer: Pubkey,
+    category: u8,
 ) -> Result<()> {
-    require!(title.len() <= MAX_TITLE_LENGTH, ErrorCode::TitleTooLong);
+    require!(title.len() <= 128, ErrorCode::TitleTooLong);
+    require!(
+        milestone_count > 0 && milestone_count <= 10,
+        ErrorCode::InvalidMilestoneCount
+    );
     require!(
         deadline > Clock::get()?.unix_timestamp,
         ErrorCode::InvalidDeadline
     );
 
-    let project = &mut ctx.accounts.project;
     let global_state = &mut ctx.accounts.global_state;
+    global_state.total_projects = global_state.total_projects.checked_add(1).unwrap();
+    let project_id = global_state.total_projects;
 
-    project.project_id = project_id.clone();
-    project.client = *ctx.accounts.client.key;
-    project.freelancer = freelancer; // Set the freelancer
+    let project = &mut ctx.accounts.project;
+    project.project_id = project_id;
+    project.client = ctx.accounts.client.key();
+    // freelancer is not assigned yet. Using default/zero key or we can use Option<Pubkey> but struct has Pubkey.
+    // Usually we set it to default() or client's key if allowed, but better to check usage.
+    // `state` struct has `freelancer: Pubkey`. I'll set it to SystemProgram ID or similar as "null" equivalent, or just client for now to avoid compilation issues with uninit.
+    // But `assign_freelancer` will overwrite it.
+    project.freelancer = Pubkey::default();
+
     project.title = title;
     project.description_hash = description_hash;
     project.total_budget = total_budget;
-    project.allocated_budget = 0;
+    project.milestone_count = milestone_count;
     project.status = ProjectStatus::Open;
-    project.deadline = deadline;
     project.created_at = Clock::get()?.unix_timestamp;
+    project.deadline = deadline;
+    project.category = category;
     project.bump = ctx.bumps.project;
-
-    // Increment global counter
-    global_state.total_projects = global_state
-        .total_projects
-        .checked_add(1)
-        .ok_or(ErrorCode::Overflow)?;
 
     emit!(ProjectCreatedEvent {
         project_id,
-        client: *ctx.accounts.client.key,
+        client: project.client,
         total_budget,
-        deadline,
     });
 
     Ok(())
-}
-
-#[derive(Accounts)]
-#[instruction(project_id: String)]
-pub struct CreateProject<'info> {
-    #[account(
-        init,
-        payer = client,
-        space = 8 + Project::INIT_SPACE,
-        seeds = [PROJECT_SEED, client.key().as_ref(), project_id.as_bytes()],
-        bump
-    )]
-    pub project: Account<'info, Project>,
-    #[account(mut, seeds = [GLOBAL_STATE_SEED], bump)]
-    pub global_state: Account<'info, GlobalState>,
-    #[account(mut)]
-    pub client: Signer<'info>,
-    pub system_program: Program<'info, System>,
-}
-
-#[event]
-pub struct ProjectCreatedEvent {
-    pub project_id: String,
-    pub client: Pubkey,
-    pub total_budget: u64,
-    pub deadline: i64,
 }

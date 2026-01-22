@@ -16,6 +16,9 @@ pub const MAX_ID_LENGTH: usize = 32;
 
 // Seeds
 pub const MILESTONE_SEED: &[u8] = b"milestone";
+pub const DISPUTE_SEED: &[u8] = b"dispute";
+pub const REPUTATION_SEED: &[u8] = b"reputation";
 
 // Time constants
 pub const AUTO_RELEASE_DELAY: i64 = 7 * 24 * 60 * 60; // 7 days in seconds
+pub const JUROR_COUNT: usize = 5;

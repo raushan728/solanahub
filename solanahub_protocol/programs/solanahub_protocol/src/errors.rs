@@ -2,20 +2,39 @@ use anchor_lang::prelude::*;
 
 #[error_code]
 pub enum ErrorCode {
-    #[msg("The title is too long.")]
+    #[msg("Title too long (max 128 characters)")]
     TitleTooLong,
-    #[msg("The deadline must be in the future.")]
+
+    #[msg("Invalid milestone count (must be 1-10)")]
+    InvalidMilestoneCount,
+
+    #[msg("Invalid deadline (must be in the future)")]
     InvalidDeadline,
-    #[msg("You are not authorized to perform this action.")]
+
+    #[msg("Unauthorized action")]
     Unauthorized,
-    #[msg("Arithmetic overflow.")]
-    Overflow,
-    #[msg("Project is not in a valid state for this action.")]
-    InvalidProjectState,
-    #[msg("Milestone not found.")]
-    MilestoneNotFound,
-    #[msg("Milestone is not pending.")]
-    MilestoneNotPending,
-    #[msg("Insufficient funds in escrow.")]
-    InsufficientFunds,
+
+    #[msg("Project already has a freelancer assigned")]
+    FreelancerAlreadyAssigned,
+
+    #[msg("Milestone already released")]
+    AlreadyReleased,
+
+    #[msg("Invalid milestone index")]
+    InvalidMilestoneIndex,
+
+    #[msg("Invalid project status for this operation")]
+    InvalidProjectStatus,
+
+    #[msg("Invalid milestone status")]
+    InvalidMilestoneStatus,
+
+    #[msg("Insufficient escrow balance")]
+    InsufficientBalance,
+
+    #[msg("Auto-release not ready (must wait 7 days)")]
+    AutoReleaseNotReady,
+
+    #[msg("Invalid rating (must be 1-5)")]
+    InvalidRating,
 }
