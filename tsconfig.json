@@ -41,5 +41,5 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "exclude": ["node_modules", "dist", "solanahub_protocol"]
+  "exclude": ["node_modules", "dist", "solanahub_protocol", "client"]
 }
