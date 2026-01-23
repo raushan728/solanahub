@@ -1,7 +1,9 @@
 import { Connection, PublicKey } from "@solana/web3.js";
 import Project from "../models/Project.js";
 
-const PROGRAM_ID = new PublicKey("11111111111111111111111111111111"); // Placeholder: Replace with actual Program ID
+const PROGRAM_ID = new PublicKey(
+  "4JFu4JaG1QxThVWygv7HbXnfuD3BnUSom9Mc5agLBfFH",
+);
 
 export const startSolanaWatcher = () => {
   const rpcUrl = process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com";

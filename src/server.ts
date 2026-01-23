@@ -5,6 +5,9 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import messagingRoutes from "./routes/messagingRoutes.js";
+import socialRoutes from "./routes/socialRoutes.js";
+import reputationRoutes from "./routes/reputationRoutes.js";
 import { startSolanaWatcher } from "./services/solanaWatcher.js";
 
 dotenv.config();
@@ -23,6 +26,9 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/messaging", messagingRoutes);
+app.use("/api/social", socialRoutes);
+app.use("/api/reputation", reputationRoutes);
 
 // Services
 startSolanaWatcher();
