@@ -2,7 +2,7 @@ import { Connection, PublicKey } from "@solana/web3.js";
 import Project from "../models/Project.js";
 
 const PROGRAM_ID = new PublicKey(
-  "4JFu4JaG1QxThVWygv7HbXnfuD3BnUSom9Mc5agLBfFH",
+  "H4R1nUBp4Gfuw9uPZwfrKyTVgP3TrQ2RzMD1puWjqYsY",
 );
 
 export const startSolanaWatcher = () => {

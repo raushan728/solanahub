@@ -7,7 +7,7 @@ pub mod state;
 
 use instructions::*;
 
-declare_id!("4JFu4JaG1QxThVWygv7HbXnfuD3BnUSom9Mc5agLBfFH");
+declare_id!("H4R1nUBp4Gfuw9uPZwfrKyTVgP3TrQ2RzMD1puWjqYsY");
 
 #[program]
 pub mod solanahub_protocol {
