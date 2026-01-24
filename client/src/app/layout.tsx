@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/lib/theme-provider";
 import FloatingShapes from "@/components/ui/FloatingShapes";
+import Toast from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
   title: "SolanaHub - Decentralized Freelance Marketplace",
@@ -22,6 +23,7 @@ export default function RootLayout({
         <ThemeProvider>
           <WalletProvider>
              {children}
+             <Toast />
           </WalletProvider>
         </ThemeProvider>
       </body>
