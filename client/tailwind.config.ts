@@ -1,4 +1,6 @@
 import type { Config } from "tailwindcss";
+import tailwindForms from "@tailwindcss/forms";
+import tailwindTypography from "@tailwindcss/typography";
 
 const config: Config = {
   darkMode: "class",
@@ -10,6 +12,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        background: "var(--background)",
+        foreground: "var(--foreground)",
         // Primary (Solana Purple - Professional Shade)
         primary: {
           50: "#faf5ff",
@@ -77,6 +81,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("@tailwindcss/typography"), require("@tailwindcss/forms")],
+  plugins: [tailwindForms, tailwindTypography],
 };
+
 export default config;

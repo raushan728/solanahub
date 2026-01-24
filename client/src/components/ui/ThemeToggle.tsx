@@ -15,7 +15,7 @@ export default function ThemeToggle() {
   ];
 
   return (
-    <div className="flex items-center gap-1 p-1 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+    <div className="flex items-center gap-1 p-1 rounded-lg border dark:border-slate-700 light:border-gray-200 dark:bg-slate-800 light:bg-white">
       {themes.map(({ value, icon: Icon, label }) => (
         <motion.button
           key={value}
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
             'relative px-2 py-1.5 rounded-md transition-all',
             theme === value 
               ? 'bg-primary-600 text-white' 
-              : 'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-700'
+              : 'dark:text-slate-400 light:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700'
           )}
           title={label}
         >

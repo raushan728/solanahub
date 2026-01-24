@@ -19,10 +19,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased bg-background text-foreground font-sans transition-colors duration-300 relative overflow-x-hidden">
+      <body className="antialiased font-sans transition-colors duration-300 relative overflow-x-hidden bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
         <ThemeProvider>
           <WalletProvider>
-             {children}
+             <div className="flex flex-col min-h-screen">
+               <Navbar />
+               <main className="flex-grow">
+                 {children}
+               </main>
+               <Footer />
+             </div>
              <Toast />
           </WalletProvider>
         </ThemeProvider>

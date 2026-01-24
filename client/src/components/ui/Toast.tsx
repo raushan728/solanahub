@@ -1,17 +1,31 @@
 'use client';
 
-import { Toaster as HotToaster } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
+import { useTheme } from '@/lib/theme-provider';
 
-// Wrapper around react-hot-toast to style it with our theme
 export default function Toast() {
+  const { theme } = useTheme();
+
   return (
-    <HotToaster
+    <Toaster
       position="bottom-right"
       toastOptions={{
-        className: '!bg-white dark:!bg-slate-800 !text-gray-900 dark:!text-white !shadow-lg border border-gray-100 dark:border-slate-700',
-        duration: 4000,
         style: {
-          borderRadius: '10px',
+          background: theme === 'dark' ? '#1e293b' : '#fff',
+          color: theme === 'dark' ? '#f8fafc' : '#0f172a',
+          border: theme === 'dark' ? '1px solid #334155' : '1px solid #e2e8f0',
+        },
+        success: {
+          iconTheme: {
+            primary: '#10b981',
+            secondary: 'white',
+          },
+        },
+        error: {
+          iconTheme: {
+            primary: '#ef4444',
+            secondary: 'white',
+          },
         },
       }}
     />

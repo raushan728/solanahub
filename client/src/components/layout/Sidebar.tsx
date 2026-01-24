@@ -3,91 +3,82 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import {
-  HomeIcon,
-  BriefcaseIcon,
-  UserGroupIcon,
-  CurrencyDollarIcon,
-  ChatBubbleLeftRightIcon,
-  DocumentTextIcon,
-  Cog6ToothIcon,
-  QuestionMarkCircleIcon,
+import { 
+  HomeIcon, 
+  BriefcaseIcon, 
+  UserGroupIcon, 
+  BanknotesIcon, 
+  ChatBubbleLeftRightIcon, 
+  Cog6ToothIcon
 } from '@heroicons/react/24/outline';
-import { useWallet } from '@solana/wallet-adapter-react';
+
+const navigation = [
+  { name: 'Overview', href: '/dashboard/client', icon: HomeIcon },
+  { name: 'My Projects', href: '/dashboard/client/projects', icon: BriefcaseIcon },
+  { name: 'Freelancers', href: '/dashboard/client/freelancers', icon: UserGroupIcon },
+  { name: 'Payments', href: '/dashboard/client/payments', icon: BanknotesIcon },
+  { name: 'Messages', href: '/dashboard/client/messages', icon: ChatBubbleLeftRightIcon },
+  { name: 'Settings', href: '/dashboard/client/settings', icon: Cog6ToothIcon },
+];
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const { publicKey } = useWallet();
-
-  const clientLinks = [
-    { name: 'Dashboard', href: '/dashboard/client', icon: HomeIcon },
-    { name: 'My Projects', href: '/dashboard/client/projects', icon: BriefcaseIcon },
-    { name: 'Freelnacers', href: '/dashboard/client/freelancers', icon: UserGroupIcon },
-    { name: 'Payments', href: '/dashboard/client/payments', icon: CurrencyDollarIcon },
-    { name: 'Messages', href: '/dashboard/client/messages', icon: ChatBubbleLeftRightIcon },
-  ];
-
-  const freelancerLinks = [
-    { name: 'Overview', href: '/freelancer', icon: HomeIcon },
-    { name: 'Find Work', href: '/freelancer/jobs', icon: BriefcaseIcon },
-    { name: 'My Proposals', href: '/freelancer/proposals', icon: DocumentTextIcon },
-    { name: 'Earnings', href: '/freelancer/earnings', icon: CurrencyDollarIcon },
-    { name: 'Messages', href: '/freelancer/messages', icon: ChatBubbleLeftRightIcon },
-  ];
-
-  // Determine which links to show based on path
-  // In a real app, this would be based on user role
-  const isFreelancerRoute = pathname?.startsWith('/freelancer');
-  const links = isFreelancerRoute ? freelancerLinks : clientLinks;
 
   return (
-    <div className="hidden lg:flex w-64 flex-col fixed inset-y-0 pt-16 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300">
-      <div className="flex flex-col flex-grow overflow-y-auto px-4 py-8">
-        <div className="space-y-1">
-          {links.map((link) => {
-            const isActive = pathname === link.href;
+    <div className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-40 pb-4">
+      <div className="flex items-center h-16 flex-shrink-0 px-6 border-b border-gray-200 dark:border-slate-800">
+        <Link href="/" className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white font-bold text-xl">
+            S
+          </div>
+          <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">
+            SolanaHub
+          </span>
+        </Link>
+      </div>
+      
+      <div className="flex-grow flex flex-col gap-y-1 overflow-y-auto px-4 py-6">
+        <div className="text-xs font-semibold leading-6 text-gray-400 uppercase tracking-wider mb-2 px-2">
+          Dashboard
+        </div>
+        <ul className="space-y-1">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  'group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all',
-                  isActive
-                    ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-400'
-                    : 'text-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white'
-                )}
-              >
-                <link.icon
+              <li key={item.name}>
+                <Link
+                  href={item.href}
                   className={cn(
-                    'mr-3 h-5 w-5 flex-shrink-0 transition-colors',
+                    'group flex gap-x-3 rounded-lg p-2 text-sm leading-6 font-medium transition-colors',
                     isActive
-                      ? 'text-primary-600 dark:text-primary-400'
-                      : 'text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300'
+                      ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
+                      : 'text-gray-700 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-slate-800'
                   )}
-                  aria-hidden="true"
-                />
-                {link.name}
-              </Link>
+                >
+                  <item.icon
+                    className={cn(
+                      'h-6 w-6 shrink-0',
+                      isActive ? 'text-primary-600 dark:text-primary-400' : 'text-gray-400 group-hover:text-primary-600 dark:group-hover:text-primary-400'
+                    )}
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </Link>
+              </li>
             );
           })}
-        </div>
-        
-        <div className="mt-auto space-y-1 border-t border-gray-200 dark:border-slate-800 pt-4">
-           {/* Settings & Help */}
-            <Link
-                href={isFreelancerRoute ? '/freelancer/settings' : '/dashboard/client/settings'}
-                className="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white transition-all"
-            >
-                <Cog6ToothIcon className="mr-3 h-5 w-5 text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300" />
-                Settings
-            </Link>
-            <Link
-                href="/support"
-                className="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white transition-all"
-            >
-                <QuestionMarkCircleIcon className="mr-3 h-5 w-5 text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300" />
-                Help & Support
-            </Link>
+        </ul>
+      </div>
+
+      <div className="px-6 mt-auto">
+        <div className="flex items-center gap-x-4 py-3 px-4 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700">
+           <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-700 dark:text-primary-300 font-bold text-xs">
+             JD
+           </div>
+           <div className="flex-1 min-w-0">
+             <p className="text-sm font-medium text-gray-900 dark:text-white truncate">John Doe</p>
+             <p className="text-xs text-gray-500 truncate">Client Account</p>
+           </div>
         </div>
       </div>
     </div>

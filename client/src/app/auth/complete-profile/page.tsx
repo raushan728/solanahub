@@ -1,78 +1,81 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Card from '@/components/ui/Card';
+import { CameraIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
 
 export default function CompleteProfilePage() {
-  const router = useRouter();
-  const [role, setRole] = useState<'client' | 'freelancer' | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async () => {
-    if (!role) return;
-    setLoading(true);
-    // Simulate profile completion
-    setTimeout(() => {
-        setLoading(false);
-        if (role === 'client') router.push('/dashboard/client');
-        else router.push('/freelancer');
-    }, 1000);
-  };
+  const [role, setRole] = useState('freelancer'); // Default, would come from query or state
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="text-center text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-          Complete your profile
-        </h2>
-        <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-          How do you plan to use SolanaHub?
-        </p>
-      </div>
+    <div className="min-h-screen py-20 px-4 flex items-center justify-center bg-gray-50 dark:bg-slate-950">
+      <div className="w-full max-w-2xl space-y-8">
+        <div className="text-center">
+          <motion.h2 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white"
+          >
+            Complete your profile
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1 }}
+            className="mt-2 text-sm text-gray-600 dark:text-gray-400"
+          >
+            Tell us a bit about yourself to get started
+          </motion.p>
+        </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-lg">
-        <Card className="py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <div className="space-y-4">
-            <div 
-                onClick={() => setRole('client')}
-                className={`cursor-pointer p-4 rounded-xl border-2 transition-all ${
-                    role === 'client' 
-                    ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' 
-                    : 'border-transparent bg-gray-50 dark:bg-slate-800 hover:border-gray-200 dark:hover:border-slate-700'
-                }`}
-            >
-                <h3 className="font-semibold text-lg">I want to hire</h3>
-                <p className="text-sm text-gray-500">Post jobs and find talent.</p>
-            </div>
+        <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ delay: 0.2 }}
+        >
+          <Card padding="lg">
+            <form className="space-y-8">
+              {/* Avatar Upload */}
+              <div className="flex flex-col items-center">
+                <div className="w-24 h-24 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-slate-600 mb-2 cursor-pointer hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors">
+                  <CameraIcon className="w-8 h-8 text-gray-400" />
+                </div>
+                <span className="text-sm font-medium text-primary-600 cursor-pointer hover:underline">
+                  Upload photo
+                </span>
+              </div>
 
-            <div 
-                onClick={() => setRole('freelancer')}
-                className={`cursor-pointer p-4 rounded-xl border-2 transition-all ${
-                    role === 'freelancer' 
-                    ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' 
-                    : 'border-transparent bg-gray-50 dark:bg-slate-800 hover:border-gray-200 dark:hover:border-slate-700'
-                }`}
-            >
-                <h3 className="font-semibold text-lg">I want to work</h3>
-                <p className="text-sm text-gray-500">Find jobs and earn crypto.</p>
-            </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                 <Input label="Display Name" placeholder="John Doe" fullWidth />
+                 <Input label="Username" placeholder="@johndoe" fullWidth />
+              </div>
 
-            <div className="pt-4">
-                <Button 
-                    fullWidth 
-                    size="lg" 
-                    disabled={!role} 
-                    loading={loading}
-                    onClick={handleSubmit}
-                >
-                    Continue
-                </Button>
-            </div>
-          </div>
-        </Card>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  Bio
+                </label>
+                <textarea 
+                  rows={4}
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  placeholder="Tell us about your skills and experience..."
+                />
+              </div>
+
+              {role === 'freelancer' && (
+                <div>
+                   <Input label="Hourly Rate (USDC)" type="number" placeholder="50" />
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-gray-100 dark:border-slate-800 flex justify-end">
+                <Button size="lg">Save & Continue</Button>
+              </div>
+            </form>
+          </Card>
+        </motion.div>
       </div>
     </div>
   );

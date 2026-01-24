@@ -1,102 +1,84 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Button from '@/components/ui/Button';
-import ThemeToggle from '@/components/ui/ThemeToggle';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { useTheme } from '@/lib/theme-provider';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import ThemeToggle from '@/components/ui/ThemeToggle';
+import Button from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
-import WalletButton from '@/components/wallet/WalletButton';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const { theme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
+  const navigation = [
     { name: 'How it Works', href: '/how-it-works' },
     { name: 'Features', href: '/features' },
-    { name: 'Explore', href: '/freelancer/jobs' },
-    { name: 'Community', href: '/feed' },
+    { name: 'Find Work', href: '/freelancer' },
+    { name: 'Hire Talent', href: '/dashboard/client' },
   ];
 
-  return (
-    <nav 
-      className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b",
-        scrolled 
-          ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-gray-200 dark:border-white/5 py-2" 
-          : "bg-transparent border-transparent py-4"
-      )}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0 flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/20">
-              S
-            </div>
-            <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">SolanaHub</span>
-          </Link>
+  const isActive = (path: string) => pathname === path;
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 relative",
-                    isActive 
-                      ? "text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/10" 
-                      : "text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-white/5"
-                  )}
-                >
-                  {link.name}
-                  {isActive && (
-                    <motion.div
-                      layoutId="navbar-indicator"
-                      className="absolute inset-0 rounded-lg border-2 border-primary-100 dark:border-primary-500/20 pointer-events-none"
-                      initial={false}
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
+  return (
+    <nav className="sticky top-0 z-50 w-full border-b backdrop-blur-xl bg-white/70 dark:bg-slate-900/70 border-gray-200 dark:border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white font-bold text-xl">
+                S
+              </div>
+              <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">
+                SolanaHub
+              </span>
+            </Link>
           </div>
 
-          {/* Actions */}
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary-600 dark:hover:text-primary-400',
+                  isActive(item.href)
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'text-gray-600 dark:text-gray-300'
+                )}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+
+          {/* Right Side Actions */}
           <div className="hidden md:flex items-center gap-4">
             <ThemeToggle />
-            <WalletButton />
+            {/* Wallet Button Placeholder */}
+            <Button size="sm" variant="outline">
+              Connect Wallet
+            </Button>
+            <Link href="/auth/signin">
+              <Button size="sm">Sign In</Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="flex md:hidden items-center gap-4">
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white focus:outline-none p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 dark:text-gray-200 hover:text-primary-600 focus:outline-none"
             >
               {isOpen ? (
-                <XMarkIcon className="h-6 w-6" />
+                <XMarkIcon className="block h-6 w-6" />
               ) : (
-                <Bars3Icon className="h-6 w-6" />
+                <Bars3Icon className="block h-6 w-6" />
               )}
             </button>
           </div>
@@ -110,35 +92,31 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-white/10 overflow-hidden shadow-xl"
+            className="md:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
           >
-            <div className="px-4 py-6 space-y-4">
-              <div className="space-y-2">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
-                        isActive
-                          ? "bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
-                          : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
-                      )}
-                    >
-                      {link.name}
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className="pt-4 border-t border-gray-100 dark:border-white/10 flex flex-col gap-4">
-                 <div className="flex justify-center w-full">
-                    <div className="w-full max-w-xs">
-                       <WalletButton />
-                    </div>
-                 </div>
+            <div className="px-4 pt-2 pb-6 space-y-1">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    'block px-3 py-2 rounded-md text-base font-medium transition-colors',
+                    isActive(item.href)
+                      ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
+                      : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800'
+                  )}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <div className="pt-4 flex flex-col gap-3">
+                <Button fullWidth variant="outline">
+                  Connect Wallet
+                </Button>
+                <Link href="/auth/signin" onClick={() => setIsOpen(false)}>
+                  <Button fullWidth>Sign In</Button>
+                </Link>
               </div>
             </div>
           </motion.div>

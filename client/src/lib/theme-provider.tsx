@@ -4,9 +4,14 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light' | 'system';
 
-const ThemeContext = createContext({
+interface ThemeContextType {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+}
+
+const ThemeContext = createContext<ThemeContextType>({
   theme: 'dark' as Theme,
-  setTheme: (theme: Theme) => {},
+  setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -18,9 +23,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const stored = localStorage.getItem('theme') as Theme;
     if (stored) {
       setTheme(stored);
-    } else {
-       // Default to dark if no preference is stored
-       setTheme('dark');
     }
   }, []);
 
@@ -40,8 +42,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('theme', theme);
   }, [theme, mounted]);
 
-  // Prevent hydration mismatch by rendering nothing until mounted, or just render children but theme might be wrong for a split second
-  // For better UX, we can render children but with caution. However, 'mounted' check is standard for themes.
+  // Prevent flash of incorrect theme
   if (!mounted) {
     return <>{children}</>;
   }
