@@ -5,9 +5,9 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import ThemeToggle from '@/components/ui/ThemeToggle';
 import Button from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import WalletButton from '@/components/wallet/WalletButton';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,11 +58,8 @@ export default function Navbar() {
 
           {/* Right Side Actions */}
           <div className="hidden md:flex items-center gap-4">
-            <ThemeToggle />
-            {/* Wallet Button Placeholder */}
-            <Button size="sm" variant="outline">
-              Connect Wallet
-            </Button>
+            {/* Wallet Button */}
+            <WalletButton />
             <Link href="/auth/signin">
               <Button size="sm">Sign In</Button>
             </Link>
@@ -70,7 +67,6 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <div className="flex md:hidden items-center gap-4">
-            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 dark:text-gray-200 hover:text-primary-600 focus:outline-none"
@@ -111,9 +107,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <div className="pt-4 flex flex-col gap-3">
-                <Button fullWidth variant="outline">
-                  Connect Wallet
-                </Button>
+                <WalletButton className="!w-full !justify-center" />
                 <Link href="/auth/signin" onClick={() => setIsOpen(false)}>
                   <Button fullWidth>Sign In</Button>
                 </Link>

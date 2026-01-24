@@ -4,11 +4,7 @@ import Card from '@/components/ui/Card';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
 
 export default function MessagesPage() {
-  const conversations = [
-    { id: 1, user: 'Alex D.', message: 'Hey, I just uploaded the new wireframes.', time: '10 min ago', unread: 2 },
-    { id: 2, user: 'Sarah K.', message: 'Could you review the audit report?', time: '2 hours ago', unread: 0 },
-    { id: 3, user: 'Mike R.', message: 'Thanks for the payment!', time: '1 day ago', unread: 0 },
-  ];
+  const conversations: any[] = []; // Empty mock data
 
   return (
     <div className="h-[calc(100vh-8rem)] flex flex-col">
@@ -25,6 +21,9 @@ export default function MessagesPage() {
                 />
             </div>
             <div className="flex-grow overflow-y-auto">
+                {conversations.length === 0 && (
+                  <div className="p-4 text-center text-sm text-gray-500">No messages yet</div>
+                )}
                 {conversations.map((chat) => (
                     <div 
                         key={chat.id} 
@@ -51,15 +50,15 @@ export default function MessagesPage() {
         <Card padding="none" className="md:col-span-2 flex flex-col h-full">
             <div className="p-4 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                    <UserCircleIcon className="w-8 h-8 text-gray-300" />
-                    <h3 className="font-bold">Alex D.</h3>
+                    {/* Placeholder header */}
+                    <h3 className="font-bold text-gray-400">Select Conversation</h3>
                 </div>
             </div>
             
             <div className="flex-grow p-4 bg-gray-50 dark:bg-slate-900/50 overflow-y-auto">
                 {/* Messages placeholder */}
                 <div className="flex items-center justify-center h-full text-gray-400">
-                    Select a conversation to start messaging
+                    No conversation selected
                 </div>
             </div>
 

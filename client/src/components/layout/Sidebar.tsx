@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useWallet } from '@solana/wallet-adapter-react';
 import { cn } from '@/lib/utils';
 import { 
   HomeIcon, 
@@ -23,6 +24,7 @@ const navigation = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { publicKey } = useWallet();
 
   return (
     <div className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-40 pb-4">
@@ -73,11 +75,15 @@ export default function Sidebar() {
       <div className="px-6 mt-auto">
         <div className="flex items-center gap-x-4 py-3 px-4 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700">
            <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-700 dark:text-primary-300 font-bold text-xs">
-             JD
+             {publicKey ? publicKey.toString().slice(0, 2) : 'SH'}
            </div>
            <div className="flex-1 min-w-0">
-             <p className="text-sm font-medium text-gray-900 dark:text-white truncate">John Doe</p>
-             <p className="text-xs text-gray-500 truncate">Client Account</p>
+             <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+               {publicKey ? `${publicKey.toString().slice(0, 4)}...${publicKey.toString().slice(-4)}` : 'Not Connected'}
+             </p>
+             <p className="text-xs text-gray-500 truncate">
+                {publicKey ? 'Client Account' : 'Guest'}
+             </p>
            </div>
         </div>
       </div>

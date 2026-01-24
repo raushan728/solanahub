@@ -8,13 +8,8 @@ import Link from 'next/link';
 import { PlusIcon, MagnifyingGlassIcon, FunnelIcon } from '@heroicons/react/24/outline';
 
 export default function ProjectsListPage() {
-  const projects = [
-    { id: 1, title: 'DeFi Dashboard UI Design', budget: '$2,500', status: 'In Progress', proposals: 12 },
-    { id: 2, title: 'Solana Smart Contract Audit', budget: '$5,000', status: 'In Review', proposals: 5 },
-    { id: 3, title: 'Marketing Landing Page', budget: '$1,200', status: 'Pending', proposals: 18 },
-    { id: 4, title: 'NFT Marketplace Frontend', budget: '$8,000', status: 'Completed', proposals: 24 },
-    { id: 5, title: 'Tokenomics Whitepaper', budget: '$1,500', status: 'Completed', proposals: 8 },
-  ];
+  // TODO: Fetch real projects from API
+  const projects: any[] = [];
 
   return (
     <div className="space-y-8">
@@ -52,6 +47,20 @@ export default function ProjectsListPage() {
 
       {/* Projects Grid */}
       <div className="grid gap-4">
+        {projects.length === 0 && (
+           <div className="text-center py-20 bg-gray-50 dark:bg-slate-800/50 rounded-lg border-2 border-dashed border-gray-200 dark:border-slate-700">
+             <h3 className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">No projects</h3>
+             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Get started by creating a new project.</p>
+             <div className="mt-6">
+               <Link href="/dashboard/client/projects/new">
+                 <Button>
+                   <PlusIcon className="w-5 h-5 mr-2" />
+                   New Project
+                 </Button>
+               </Link>
+             </div>
+           </div>
+        )}
         {projects.map((project, index) => (
           <motion.div
             key={project.id}

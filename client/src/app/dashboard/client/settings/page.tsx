@@ -15,38 +15,14 @@ export default function SettingsPage() {
       <Card padding="lg">
           <h2 className="text-lg font-bold mb-4">Profile Information</h2>
           <div className="grid md:grid-cols-2 gap-6">
-              <Input label="Display Name" defaultValue="John Doe" fullWidth />
-              <Input label="Email" defaultValue="john@example.com" fullWidth />
+              <Input label="Display Name" placeholder="Your Name" fullWidth />
+              <Input label="Email" placeholder="your@email.com" fullWidth />
               <div className="md:col-span-2">
-                  <Input label="Bio" defaultValue="Product Manager looking for great talent." fullWidth />
+                  <Input label="Bio" placeholder="Tell us about yourself" fullWidth />
               </div>
           </div>
           <div className="mt-6 flex justify-end">
               <Button>Save Changes</Button>
-          </div>
-      </Card>
-
-      <Card padding="lg">
-          <h2 className="text-lg font-bold mb-4">Appearance</h2>
-          <div className="flex items-center gap-4">
-              <Button 
-                variant={theme === 'light' ? 'primary' : 'outline'} 
-                onClick={() => setTheme('light')}
-              >
-                  Light Mode
-              </Button>
-              <Button 
-                variant={theme === 'dark' ? 'primary' : 'outline'} 
-                onClick={() => setTheme('dark')}
-              >
-                  Dark Mode
-              </Button>
-              <Button 
-                variant={theme === 'system' ? 'primary' : 'outline'} 
-                onClick={() => setTheme('system')}
-              >
-                  System
-              </Button>
           </div>
       </Card>
 

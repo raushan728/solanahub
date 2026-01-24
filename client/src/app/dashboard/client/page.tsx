@@ -13,25 +13,22 @@ import {
 } from '@heroicons/react/24/outline';
 
 export default function ClientDashboard() {
+  // TODO: Fetch real stats
   const stats = [
-    { label: 'Total Spend', value: '$12,450', change: '+12%', icon: CurrencyDollarIcon },
-    { label: 'Active Projects', value: '3', change: '0', icon: BriefcaseIcon },
-    { label: 'In Review', value: '2', change: '+1', icon: ClockIcon },
-    { label: 'Completed', value: '14', change: '+2', icon: CheckCircleIcon },
+    { label: 'Total Spend', value: '$0', change: '0%', icon: CurrencyDollarIcon },
+    { label: 'Active Projects', value: '0', change: '0', icon: BriefcaseIcon },
+    { label: 'In Review', value: '0', change: '0', icon: ClockIcon },
+    { label: 'Completed', value: '0', change: '0', icon: CheckCircleIcon },
   ];
 
-  const recentProjects = [
-    { id: 1, title: 'DeFi Dashboard UI Design', freelancer: 'Alex D.', status: 'In Progress', progress: 65, dueDate: '2 days left' },
-    { id: 2, title: 'Solana Smart Contract Audit', freelancer: 'Sarah K.', status: 'In Review', progress: 90, dueDate: '1 day left' },
-    { id: 3, title: 'Marketing Landing Page', freelancer: 'Mike R.', status: 'Pending', progress: 0, dueDate: '5 days left' },
-  ];
+  const recentProjects: any[] = [];
 
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Overview</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Welcome back, John</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Welcome back</p>
         </div>
         <Link href="/dashboard/client/projects/new">
           <Button>
@@ -101,6 +98,13 @@ export default function ClientDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-slate-700">
+                {recentProjects.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
+                      No active projects found.
+                    </td>
+                  </tr>
+                )}
                 {recentProjects.map((project) => (
                   <tr key={project.id} className="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">

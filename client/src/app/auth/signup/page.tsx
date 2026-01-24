@@ -8,12 +8,58 @@ import { ArrowLeftIcon, UserIcon, BriefcaseIcon } from '@heroicons/react/24/outl
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
+import { useWallet } from '@solana/wallet-adapter-react';
+import { useWalletModal } from '@solana/wallet-adapter-react-ui';
+import { useRouter } from 'next/navigation';
+import { apiPost } from '@/lib/api';
+import toast from 'react-hot-toast';
+
 export default function SignUpPage() {
   const [role, setRole] = useState<'client' | 'freelancer' | null>(null);
+  const [loading, setLoading] = useState(false);
+  const { connected, publicKey } = useWallet();
+  const { setVisible } = useWalletModal();
+  const router = useRouter();
+
+  const handleContinue = async () => {
+    if (!role) return;
+
+    if (!connected || !publicKey) {
+      setVisible(true);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Create user account
+      // Note: Backend likely expects specific format. 
+      // Based on prompt "frontend -> backend", we'll send role and key.
+      await apiPost('/api/users', {
+        walletAddress: publicKey.toString(),
+        role: role,
+        // We might need to sign a message to prove ownership in a real app, 
+        // but for this fix we stick to basic flow.
+      });
+
+      toast.success('Account created successfully!');
+      
+      if (role === 'client') {
+        router.push('/dashboard/client');
+      } else {
+        router.push('/freelancer');
+      }
+    } catch (error) {
+      console.error('Signup error:', error);
+      toast.error('Failed to create account. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen py-20 px-4 flex items-center justify-center bg-gray-50 dark:bg-slate-950">
       <div className="w-full max-w-md space-y-8">
+        {/* ... Header omitted for brevity in replace, but matched in context ... */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white mb-8">
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
@@ -76,8 +122,15 @@ export default function SignUpPage() {
               </button>
             </div>
 
-            <Button fullWidth size="lg" className="justify-center" disabled={!role}>
-              Continue with Wallet
+            <Button 
+              fullWidth 
+              size="lg" 
+              className="justify-center" 
+              disabled={!role || loading}
+              onClick={handleContinue}
+              loading={loading}
+            >
+              {connected ? 'Create Account' : 'Continue with Wallet'}
             </Button>
 
             <p className="text-center text-xs text-gray-500">

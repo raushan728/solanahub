@@ -2,11 +2,55 @@
 
 import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
+import WalletButton from '@/components/wallet/WalletButton';
 import Card from '@/components/ui/Card';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
+import { useWallet } from '@solana/wallet-adapter-react';
+import { useWalletModal } from '@solana/wallet-adapter-react-ui';
+import { useRouter } from 'next/navigation';
+import { apiGet } from '@/lib/api';
+import toast from 'react-hot-toast';
 
 export default function SignInPage() {
+  const { connected, publicKey } = useWallet();
+  const { setVisible } = useWalletModal();
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSignIn = async () => {
+    if (!connected || !publicKey) {
+      setVisible(true);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Check if user exists
+      const user = await apiGet(`/api/users/${publicKey.toString()}`);
+      
+      // If user exists, redirect to dashboard based on role
+      if (user && user.role) {
+        toast.success(`Welcome back, ${user.username || 'User'}!`);
+        if (user.role === 'client') {
+          router.push('/dashboard/client');
+        } else {
+          router.push('/freelancer');
+        }
+      } else {
+         router.push('/auth/signup');
+      }
+    } catch (error: any) {
+      console.log("Check user error:", error);
+      // If error (not found), redirect to signup
+      router.push('/auth/signup');
+      toast("Please create an account first");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen py-20 px-4 flex items-center justify-center bg-gray-50 dark:bg-slate-950">
       <div className="w-full max-w-md space-y-8">
@@ -39,9 +83,21 @@ export default function SignInPage() {
         >
           <Card padding="lg" className="space-y-6">
             <div className="space-y-4">
-              <Button fullWidth size="lg" className="justify-center">
-                Connect Wallet
-              </Button>
+              {/* If not connected, show WalletButton (Connect). If connected, show Sign In */}
+              {!connected ? (
+                 <WalletButton className="!w-full !justify-center !h-12 !text-base" />
+              ) : (
+                 <Button 
+                    fullWidth 
+                    size="lg" 
+                    className="justify-center" 
+                    onClick={handleSignIn}
+                    loading={loading}
+                 >
+                    Sign In to Dashboard
+                 </Button>
+              )}
+              
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-gray-200 dark:border-slate-700" />

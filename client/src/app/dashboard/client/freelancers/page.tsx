@@ -6,11 +6,7 @@ import Card from '@/components/ui/Card';
 import { StarIcon, MapPinIcon } from '@heroicons/react/24/solid';
 
 export default function FreelancersPage() {
-  const freelancers = [
-    { id: 1, name: 'Sarah Key', role: 'Smart Contract Developer', rate: '$85/hr', rating: 5.0, skills: ['Rust', 'Solana', 'Anchor'] },
-    { id: 2, name: 'Mike Ross', role: 'Frontend Engineer', rate: '$60/hr', rating: 4.8, skills: ['React', 'Next.js', 'Tailwind'] },
-    { id: 3, name: 'Jessica Pearson', role: 'UI/UX Designer', rate: '$75/hr', rating: 4.9, skills: ['Figma', 'Prototyping'] },
-  ];
+  const freelancers: any[] = [];
 
   return (
     <div className="space-y-6">
@@ -20,6 +16,12 @@ export default function FreelancersPage() {
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {freelancers.length === 0 && (
+           <div className="md:col-span-3 text-center py-20 bg-gray-50 dark:bg-slate-800/50 rounded-lg border-2 border-dashed border-gray-200 dark:border-slate-700">
+             <h3 className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">No freelancers found</h3>
+             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Be the first to join or check back later.</p>
+           </div>
+        )}
         {freelancers.map((freelancer, index) => (
             <motion.div
                 key={freelancer.id}

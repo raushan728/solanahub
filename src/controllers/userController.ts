@@ -2,6 +2,69 @@ import { type Request, type Response } from "express";
 import User from "../models/User.js";
 import { type AuthRequest } from "../middleware/authMiddleware.js";
 
+// @desc    Register new user
+// @route   POST /api/users
+// @access  Public
+export const createUser = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { walletAddress, role } = req.body;
+
+    if (!walletAddress || !role) {
+      res.status(400).json({ message: "Missing walletAddress or role" });
+      return;
+    }
+
+    let user = await User.findOne({ publicKey: walletAddress });
+
+    if (user) {
+      res.status(400).json({ message: "User already exists" });
+      return;
+    }
+
+    user = new User({
+      publicKey: walletAddress,
+      role,
+      username: `User_${walletAddress.slice(0, 6)}`, // Default username
+    });
+
+    await user.save();
+
+    res.status(201).json(user);
+  } catch (error) {
+    console.error("Error creating user:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
+// @desc    Get user by public key (Public for auth check)
+// @route   GET /api/users/:publicKey
+// @access  Public
+export const getUserByPublicKey = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { publicKey } = req.params;
+    if (!publicKey) {
+      res.status(400).json({ message: "Public key is required" });
+      return;
+    }
+
+    const user = await User.findOne({ publicKey });
+    if (!user) {
+      res.status(404).json({ message: "User not found" });
+      return;
+    }
+    res.json(user);
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
 // @desc    Get current user profile
 // @route   GET /api/users/profile
 // @access  Private

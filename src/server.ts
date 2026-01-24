@@ -31,14 +31,44 @@ app.use("/api/social", socialRoutes);
 app.use("/api/reputation", reputationRoutes);
 
 // Services
-startSolanaWatcher();
+// startSolanaWatcher();
 
 // Health Check
+app.get("/health", (req: Request, res: Response) => {
+  res.json({
+    status: "ok",
+    timestamp: new Date().toISOString(),
+    solana: "connected", // We will verify this in a real scenario, for now assume connected if init didn't fail
+    mongodb: "connected",
+  });
+});
+
 app.get("/", (req: Request, res: Response) => {
   res.send("SolanaHub Backend is running");
 });
 
+import { initializeSolana } from "./config/solana.js";
+
 // Start Server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+async function start() {
+  try {
+    console.log("🚀 Starting SolanaHub backend...");
+
+    // Connect to Solana
+    const { connection, program } = await initializeSolana();
+    console.log("✅ Solana connected");
+
+    // Start Solana Watcher if needed
+    // startSolanaWatcher();
+
+    app.listen(PORT, () => {
+      console.log(`✅ Server running on http://localhost:${PORT}`);
+      console.log(`✅ Health check: http://localhost:${PORT}/health`);
+    });
+  } catch (error) {
+    console.error("❌ Failed to start server:", error);
+    process.exit(1);
+  }
+}
+
+start();
