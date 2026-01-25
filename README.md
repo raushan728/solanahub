@@ -12,11 +12,11 @@
 
 _Empowering freelancers and clients with instant payments, transparent escrow, and community-driven dispute resolution_
 
-[Features](#features)
-[Architecture](#architecture)
-[Getting Started](#getting-started)
-[Tech Stack](#tech-stack)
-[Documentation](#documentation)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Getting Started](#getting-started)
+- [Tech Stack](#tech-stack)
+- [Documentation](#documentation)
 
 ---
 
