@@ -1,94 +1,60 @@
-# SolanaHub Protocol - Rust Smart Contracts
+# SolanaHub Protocol
 
-[![Anchor](https://img.shields.io/badge/Anchor-0.30.0-blueviolet?style=flat-square)](https://www.anchor-lang.com/)
-[![Rust](https://img.shields.io/badge/Rust-1.75+-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
-[![Solana](https://img.shields.io/badge/Solana-1.18+-9945FF?style=flat-square&logo=solana)](https://solana.com)
+<div align="center">
 
-Unified Solana program powering the decentralized freelance marketplace with escrow, milestones, disputes, reputation, and social features.
+[![Anchor](https://img.shields.io/badge/Anchor-0.30+-blueviolet?style=for-the-badge&logo=anchor)](https://www.anchor-lang.com/)
+[![Rust](https://img.shields.io/badge/Rust-1.75+-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Solana](https://img.shields.io/badge/Solana-Devnet-9945FF?style=for-the-badge&logo=solana&logoColor=white)](https://solana.com)
+
+Solana smart contracts for decentralized freelance marketplace with escrow, milestones, disputes, and reputation.
 
 **Program ID:** `F65dyNspaW3225BEuJh2W7wnigtdVjxnmeFxXPFr5Rpm`
 
----
+[Features](#features)
+[Tech Stack](#tech-stack)
+[Getting Started](#getting-started)
+[Program Instructions](#program-instructions)
+[Code Examples](#code-examples)
+[Documentation](#documentation)
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Building & Testing](#building--testing)
-- [Deployment](#deployment)
-- [Program Instructions](#program-instructions)
-- [State Accounts](#state-accounts)
-- [Error Codes](#error-codes)
+</div>
 
 ---
 
-## Overview
+## Features
 
-The SolanaHub Protocol is a single, comprehensive Anchor program that handles all on-chain logic for the freelance marketplace. It manages projects, escrow, milestones, disputes, reputation, staking, messaging, and social features.
+- **Project Management** - Create and manage freelance projects on-chain
+- **Escrow System** - Secure fund locking with milestone-based releases
+- **Milestone Tracking** - Submit, approve, and release milestone payments
+- **Dispute Resolution** - Community-governed voting for dispute settlement
+- **Reputation System** - On-chain reviews and ratings
+- **Auto-Release** - Automatic fund release after 7 days
+- **Social Features** - Posts, likes, and messaging
+- **Token Staking** - Stake for governance participation
 
-### Statistics
+---
+
+## Tech Stack
+
+- **Anchor Framework 0.30+** - Solana program development framework
+- **Rust 1.75+** - Systems programming language
+- **Solana Devnet** - Blockchain network
+
+### Program Statistics
 
 - **Instructions:** 20
 - **State Accounts:** 10
-- **Lines of Code:** ~9,500
-- **Framework:** Anchor 0.30.0
 - **Network:** Solana Devnet
 
 ---
 
-## Architecture
-
-### Module Structure
-
-```
-solanahub_protocol/
-├── programs/solanahub_protocol/src/
-│   ├── lib.rs                  # Program entry point
-│   ├── errors.rs               # Error definitions
-│   ├── events.rs               # Event emissions
-│   ├── constants.rs            # Global constants
-│   ├── instructions/           # 20 instruction handlers
-│   │   ├── initialize.rs
-│   │   ├── create_project.rs
-│   │   ├── assign_freelancer.rs
-│   │   ├── initialize_escrow.rs
-│   │   ├── release_milestone.rs
-│   │   ├── create_milestone.rs
-│   │   ├── submit_deliverable.rs
-│   │   ├── approve_milestone.rs
-│   │   ├── reject_milestone.rs
-│   │   ├── process_auto_release.rs
-│   │   ├── raise_dispute.rs
-│   │   ├── cast_vote.rs
-│   │   ├── submit_review.rs
-│   │   ├── like_post.rs
-│   │   ├── stake.rs
-│   │   ├── send_message.rs
-│   │   └── create_post.rs
-│   └── state/                  # 10 state account types
-│       ├── global_state.rs
-│       ├── project.rs
-│       ├── escrow.rs
-│       ├── milestone.rs
-│       ├── dispute.rs
-│       ├── reputation.rs
-│       ├── social.rs
-│       ├── messaging.rs
-│       └── staking.rs
-└── tests/                      # Integration tests
-```
-
----
-
-## Installation
+## Getting Started
 
 ### Prerequisites
 
 ```bash
 # Install Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup install 1.75.0
 
 # Install Solana CLI
 sh -c "$(curl -sSfL https://release.solana.com/stable/install)"
@@ -99,242 +65,45 @@ avm install 0.30.0
 avm use 0.30.0
 ```
 
-### Clone Repository
+### Installation
 
 ```bash
-git clone https://github.com/raushan728/solanahub.git
-cd solanahub/solanahub_protocol
-```
+cd solanahub_protocol
 
----
-
-## Building & Testing
-
-### Build
-
-```bash
+# Build program
 anchor build
-```
 
-Output:
-
-- `target/deploy/solanahub_protocol.so` - Program binary
-- `target/idl/solanahub_protocol.json` - Interface Definition
-
-### Test
-
-```bash
-# Run all tests
+# Run tests
 anchor test
 
-# Run specific test
-anchor test -- test_create_project
-
-# With logs
-anchor test -- --nocapture
-```
-
-### Verify Build
-
-```bash
-# Check program size
-ls -lh target/deploy/solanahub_protocol.so
-
-# View IDL
-cat target/idl/solanahub_protocol.json | jq '.instructions[] | .name'
-```
-
----
-
-## Deployment
-
-### Deploy to Devnet
-
-```bash
-# Configure for devnet
+# Deploy to devnet
 solana config set --url devnet
-
-# Airdrop SOL
-solana airdrop 2
-
-# Deploy
 anchor deploy
-```
-
-### Initialize Global State
-
-```bash
-anchor run initialize
-```
-
-### Verify Deployment
-
-```bash
-solana program show F65dyNspaW3225BEuJh2W7wnigtdVjxnmeFxXPFr5Rpm
 ```
 
 ---
 
 ## Program Instructions
 
-### Core Project Management
+### Core Instructions
 
-| Instruction         | Description                  | Parameters                                                                 |
-| ------------------- | ---------------------------- | -------------------------------------------------------------------------- |
-| `initialize`        | Initialize global state      | -                                                                          |
-| `create_project`    | Create new project           | title, description_hash, total_budget, milestone_count, deadline, category |
-| `assign_freelancer` | Assign freelancer to project | freelancer                                                                 |
-
-### Escrow & Milestones
-
-| Instruction            | Description                   | Parameters                                |
-| ---------------------- | ----------------------------- | ----------------------------------------- |
-| `initialize_escrow`    | Initialize escrow for project | project_id, milestone_amounts             |
-| `create_milestone`     | Create milestone for project  | milestone_index, description_hash, amount |
-| `submit_deliverable`   | Submit work for milestone     | milestone_index, deliverable_hash         |
-| `approve_milestone`    | Approve submitted milestone   | milestone_index                           |
-| `reject_milestone`     | Reject submitted milestone    | milestone_index                           |
-| `release_milestone`    | Release funds for milestone   | milestone_index                           |
-| `process_auto_release` | Auto-release after 7 days     | milestone_index                           |
-
-### Dispute Resolution
-
-| Instruction     | Description                 | Parameters                                    |
-| --------------- | --------------------------- | --------------------------------------------- |
-| `raise_dispute` | Raise dispute for milestone | project_id, milestone_index, description_hash |
-| `cast_vote`     | Cast vote in dispute        | vote                                          |
-
-### Reputation & Reviews
-
-| Instruction     | Description           | Parameters                       |
-| --------------- | --------------------- | -------------------------------- |
-| `submit_review` | Submit project review | project_id, rating, comment_hash |
-
-### Social Features
-
-| Instruction   | Description        | Parameters              |
-| ------------- | ------------------ | ----------------------- |
-| `create_post` | Create social post | content_hash, post_type |
-| `like_post`   | Like a post        | post_id                 |
-
-### Messaging & Staking
-
-| Instruction    | Description            | Parameters   |
-| -------------- | ---------------------- | ------------ |
-| `send_message` | Send encrypted message | content_hash |
-| `stake`        | Stake tokens           | amount       |
+| Instruction          | Description             | Parameters                                                                 |
+| -------------------- | ----------------------- | -------------------------------------------------------------------------- |
+| `initialize`         | Initialize global state | -                                                                          |
+| `create_project`     | Create new project      | title, description_hash, total_budget, milestone_count, deadline, category |
+| `assign_freelancer`  | Assign freelancer       | freelancer                                                                 |
+| `initialize_escrow`  | Lock funds in escrow    | project_id, milestone_amounts                                              |
+| `create_milestone`   | Create milestone        | milestone_index, description_hash, amount                                  |
+| `submit_deliverable` | Submit work             | milestone_index, deliverable_hash                                          |
+| `approve_milestone`  | Approve work            | milestone_index                                                            |
+| `release_milestone`  | Release payment         | milestone_index                                                            |
+| `raise_dispute`      | Raise dispute           | project_id, milestone_index, description_hash                              |
+| `cast_vote`          | Vote on dispute         | vote                                                                       |
+| `submit_review`      | Submit review           | project_id, rating, comment_hash                                           |
 
 ---
 
-## State Accounts
-
-### GlobalState
-
-```rust
-pub struct GlobalState {
-    pub authority: Pubkey,
-    pub total_projects: u64,
-    pub total_users: u64,
-    pub platform_fee_bps: u16,
-    pub bump: u8,
-}
-```
-
-### Project
-
-```rust
-pub struct Project {
-    pub project_id: u64,
-    pub client: Pubkey,
-    pub freelancer: Pubkey,
-    pub title: String,              // max 128 chars
-    pub description_hash: [u8; 32],
-    pub total_budget: u64,
-    pub milestone_count: u8,
-    pub status: ProjectStatus,
-    pub created_at: i64,
-    pub deadline: i64,
-    pub category: u8,
-    pub bump: u8,
-}
-
-pub enum ProjectStatus {
-    Open,
-    Assigned,
-    InProgress,
-    Completed,
-    Disputed,
-    Cancelled,
-}
-```
-
-### Escrow
-
-```rust
-pub struct Escrow {
-    pub project_id: u64,
-    pub total_amount: u64,
-    pub released_amount: u64,
-    pub bump: u8,
-}
-```
-
-### Milestone
-
-```rust
-pub struct Milestone {
-    pub project_id: u64,
-    pub milestone_index: u8,
-    pub description_hash: [u8; 32],
-    pub amount: u64,
-    pub status: MilestoneStatus,
-    pub deliverable_hash: [u8; 32],
-    pub submitted_at: Option<i64>,
-    pub approved_at: Option<i64>,
-    pub bump: u8,
-}
-```
-
-### Dispute
-
-```rust
-pub struct Dispute {
-    pub project_id: u64,
-    pub milestone_index: u8,
-    pub initiator: Pubkey,
-    pub description_hash: [u8; 32],
-    pub status: DisputeStatus,
-    pub votes_for: u32,
-    pub votes_against: u32,
-    pub created_at: i64,
-    pub bump: u8,
-}
-```
-
----
-
-## Error Codes
-
-```rust
-pub enum ErrorCode {
-    TitleTooLong,                    // Max 128 characters
-    InvalidMilestoneCount,           // Must be 1-10
-    InvalidDeadline,                 // Must be in future
-    Unauthorized,                    // Unauthorized action
-    FreelancerAlreadyAssigned,       // Project already assigned
-    AlreadyReleased,                 // Milestone already released
-    InvalidMilestoneIndex,           // Invalid index
-    InvalidProjectStatus,            // Invalid status for operation
-    InvalidMilestoneStatus,          // Invalid milestone status
-    InsufficientBalance,             // Insufficient escrow balance
-    AutoReleaseNotReady,             // Must wait 7 days
-    InvalidRating,                   // Must be 1-5
-}
-```
-
----
-
-## Usage Example
+## Code Examples
 
 ### Create Project
 
@@ -363,7 +132,7 @@ const [projectPDA] = PublicKey.findProgramAddressSync(
 );
 
 // Create project
-const tx = await program.methods
+await program.methods
   .createProject(
     "Build DeFi Dashboard",
     Array.from(Buffer.alloc(32)), // IPFS hash
@@ -381,13 +150,169 @@ const tx = await program.methods
   .rpc();
 ```
 
+### Initialize Escrow
+
+```typescript
+const [escrowPDA] = PublicKey.findProgramAddressSync(
+  [
+    Buffer.from("escrow"),
+    new anchor.BN(projectId).toArrayLike(Buffer, "le", 8),
+  ],
+  program.programId,
+);
+
+await program.methods
+  .initializeEscrow(new anchor.BN(projectId), [
+    new anchor.BN(2000 * 1e6), // Milestone 1: 2000 USDC
+    new anchor.BN(2000 * 1e6), // Milestone 2: 2000 USDC
+    new anchor.BN(1000 * 1e6), // Milestone 3: 1000 USDC
+  ])
+  .accounts({
+    escrow: escrowPDA,
+    project: projectPDA,
+    client: wallet.publicKey,
+    usdcMint: USDC_MINT,
+    clientTokenAccount: clientUsdcAccount,
+    escrowTokenAccount: escrowUsdcAccount,
+    tokenProgram: TOKEN_PROGRAM_ID,
+    systemProgram: SystemProgram.programId,
+  })
+  .rpc();
+```
+
+### Submit & Approve Milestone
+
+```typescript
+// Submit deliverable
+await program.methods
+  .submitDeliverable(
+    0, // milestone_index
+    Array.from(Buffer.from("ipfs_hash_of_deliverable")),
+  )
+  .accounts({
+    milestone: milestonePDA,
+    project: projectPDA,
+    freelancer: wallet.publicKey,
+  })
+  .rpc();
+
+// Approve milestone (by client)
+await program.methods
+  .approveMilestone(0)
+  .accounts({
+    milestone: milestonePDA,
+    project: projectPDA,
+    client: wallet.publicKey,
+  })
+  .rpc();
+
+// Release funds
+await program.methods
+  .releaseMilestone(0)
+  .accounts({
+    milestone: milestonePDA,
+    escrow: escrowPDA,
+    project: projectPDA,
+    freelancer: freelancerPublicKey,
+    escrowTokenAccount: escrowUsdcAccount,
+    freelancerTokenAccount: freelancerUsdcAccount,
+    tokenProgram: TOKEN_PROGRAM_ID,
+  })
+  .rpc();
+```
+
 ---
 
-## Security
+## State Accounts
+
+### Project
+
+```rust
+pub struct Project {
+    pub project_id: u64,
+    pub client: Pubkey,
+    pub freelancer: Pubkey,
+    pub title: String,              // max 128 chars
+    pub description_hash: [u8; 32],
+    pub total_budget: u64,
+    pub milestone_count: u8,
+    pub status: ProjectStatus,
+    pub created_at: i64,
+    pub deadline: i64,
+    pub category: u8,
+}
+
+pub enum ProjectStatus {
+    Open,
+    Assigned,
+    InProgress,
+    Completed,
+    Disputed,
+    Cancelled,
+}
+```
+
+### Milestone
+
+```rust
+pub struct Milestone {
+    pub project_id: u64,
+    pub milestone_index: u8,
+    pub description_hash: [u8; 32],
+    pub amount: u64,
+    pub status: MilestoneStatus,
+    pub deliverable_hash: [u8; 32],
+    pub submitted_at: Option<i64>,
+    pub approved_at: Option<i64>,
+}
+```
+
+### Escrow
+
+```rust
+pub struct Escrow {
+    pub project_id: u64,
+    pub total_amount: u64,
+    pub released_amount: u64,
+}
+```
+
+---
+
+## Documentation
+
+### Solana & Anchor
+
+- [Solana Documentation](https://docs.solana.com/) - Official Solana docs
+- [Anchor Framework](https://www.anchor-lang.com/docs) - Anchor guide and reference
+- [Anchor Book](https://book.anchor-lang.com/) - Comprehensive Anchor tutorial
+- [Solana Cookbook](https://solanacookbook.com/) - Code recipes and examples
+- [Anchor Examples](https://github.com/coral-xyz/anchor/tree/master/examples) - Official examples
+
+### Rust Programming
+
+- [Rust Book](https://doc.rust-lang.org/book/) - The Rust programming language
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/) - Learn Rust with examples
+
+### Solana Program Development
+
+- [Solana Program Library](https://spl.solana.com/) - SPL token and other programs
+- [Metaplex Docs](https://docs.metaplex.com/) - NFT and metadata standards
+- [Solana Web3.js](https://solana-labs.github.io/solana-web3.js/) - JavaScript SDK
+
+### Testing & Tools
+
+- [Anchor Testing](https://www.anchor-lang.com/docs/testing) - Testing guide
+- [Solana Explorer](https://explorer.solana.com/) - Blockchain explorer
+- [Solana CLI Reference](https://docs.solana.com/cli) - CLI commands
+
+---
+
+## Security Features
 
 ### Access Control
 
-All instructions validate authority:
+All instructions validate authority using Anchor constraints:
 
 ```rust
 #[account(
@@ -410,17 +335,4 @@ require!(
 
 ---
 
-## License
-
-MIT License
-
----
-
-## Contact
-
-- **GitHub:** [@raushan728](https://github.com/raushan728)
-- **Repository:** [https://github.com/raushan728/solanahub](https://github.com/raushan728/solanahub)
-
----
-
-Built with Rust and Anchor Framework.
+**Built with Rust and Anchor Framework**
