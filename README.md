@@ -62,8 +62,8 @@ graph TD
     classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d;
     classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7e22ce;
 
-    %% Client Layer
-    subgraph ClientLayer [Client Layer (Next.js)]
+    %% Client Layer (Quotes added to fix error)
+    subgraph ClientLayer ["Client Layer (Next.js)"]
         direction LR
         C1[Dashboard]:::client
         C2[Freelancer]:::client
@@ -71,8 +71,8 @@ graph TD
         C4[Feed]:::client
     end
 
-    %% Backend Layer
-    subgraph BackendLayer [Backend Layer (Node.js/Express)]
+    %% Backend Layer (Quotes added to fix error)
+    subgraph BackendLayer ["Backend Layer (Node.js/Express)"]
         direction LR
         B1[API Controllers]:::backend
         B2[Watcher Service]:::backend
@@ -80,8 +80,8 @@ graph TD
         B4[MongoDB Models]:::backend
     end
 
-    %% Protocol Layer
-    subgraph ProtocolLayer [Protocol Layer (Solana/Anchor)]
+    %% Protocol Layer (Quotes added to fix error)
+    subgraph ProtocolLayer ["Protocol Layer (Solana/Anchor)"]
         direction LR
         P1[Project Registry]:::protocol
         P2[Escrow Logic]:::protocol
