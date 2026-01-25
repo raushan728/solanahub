@@ -39,7 +39,12 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-32 sm:pb-40">
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
+        >
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -117,7 +122,7 @@ export default function LandingPage() {
               </motion.div>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Features Section */}
@@ -128,7 +133,7 @@ export default function LandingPage() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Why Choose SolanaHub?</h2>
+          <h2 className="text-4xl font-bold text-center mb-4">Why Choose SolanaHub?</h2>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
             Experience the power of decentralized freelancing with industry-leading technology
           </p>
@@ -146,7 +151,7 @@ export default function LandingPage() {
                   <div className="inline-flex p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 mb-4">
                     <feature.icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">{feature.title}</h3>
+                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
                   <p className="text-gray-600 dark:text-gray-400">{feature.desc}</p>
                 </Card>
               </motion.div>

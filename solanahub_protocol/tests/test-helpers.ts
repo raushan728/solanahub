@@ -84,6 +84,9 @@ export const initializeEscrow = async (
   client: anchor.web3.Keypair,
   projectId: number,
   milestoneAmounts: number[],
+  mint: anchor.web3.PublicKey,
+  clientAta: anchor.web3.PublicKey,
+  escrowVault: anchor.web3.PublicKey,
 ) => {
   const [projectPDA] = anchor.web3.PublicKey.findProgramAddressSync(
     [
@@ -103,13 +106,26 @@ export const initializeEscrow = async (
 
   const amountsBN = milestoneAmounts.map((a) => new anchor.BN(a));
 
+  // SPL Token Program IDs
+  const TOKEN_PROGRAM_ID = new anchor.web3.PublicKey(
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  );
+  const ASSOCIATED_TOKEN_PROGRAM_ID = new anchor.web3.PublicKey(
+    "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+  );
+
   await program.methods
     .initializeEscrow(new anchor.BN(projectId), amountsBN)
     .accounts({
       project: projectPDA,
       escrow: escrowPDA,
       client: client.publicKey,
+      mint: mint,
+      clientAta: clientAta,
+      escrowVault: escrowVault,
       systemProgram: anchor.web3.SystemProgram.programId,
+      tokenProgram: TOKEN_PROGRAM_ID,
+      associatedTokenProgram: ASSOCIATED_TOKEN_PROGRAM_ID,
     } as any)
     .signers([client])
     .rpc();

@@ -4,11 +4,7 @@ import Card from '@/components/ui/Card';
 import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 export default function PaymentsPage() {
-  const transactions = [
-    { id: 1, type: 'Payment', amount: '-$500.00', date: 'Oct 24, 2023', status: 'Completed', recipient: 'Alex D.' },
-    { id: 2, type: 'Deposit', amount: '+$2,500.00', date: 'Oct 20, 2023', status: 'Completed', recipient: 'Depsoit' },
-    { id: 3, type: 'Payment', amount: '-$150.00', date: 'Oct 15, 2023', status: 'Completed', recipient: 'Mike R.' },
-  ];
+  const transactions: any[] = [];
 
   return (
     <div className="space-y-6">
@@ -17,15 +13,15 @@ export default function PaymentsPage() {
       <div className="grid md:grid-cols-3 gap-6">
           <Card padding="md">
               <p className="text-sm text-gray-500 mb-1">Total Spent</p>
-              <p className="text-2xl font-bold">$12,450.00</p>
+              <p className="text-2xl font-bold">$0.00</p>
           </Card>
           <Card padding="md">
               <p className="text-sm text-gray-500 mb-1">Pending Release</p>
-              <p className="text-2xl font-bold">$2,000.00</p>
+              <p className="text-2xl font-bold">$0.00</p>
           </Card>
           <Card padding="md">
               <p className="text-sm text-gray-500 mb-1">Wallet Balance</p>
-              <p className="text-2xl font-bold">$5,432.10</p>
+              <p className="text-2xl font-bold">$0.00</p>
           </Card>
       </div>
 
@@ -44,6 +40,13 @@ export default function PaymentsPage() {
                   </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-slate-800">
+                  {transactions.length === 0 && (
+                     <tr>
+                        <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
+                           No transactions found
+                        </td>
+                     </tr>
+                  )}
                   {transactions.map((tx) => (
                       <tr key={tx.id}>
                           <td className="px-6 py-4 flex items-center gap-2">

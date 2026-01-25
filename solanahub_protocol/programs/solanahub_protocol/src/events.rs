@@ -8,6 +8,13 @@ pub struct ProjectCreatedEvent {
 }
 
 #[event]
+pub struct EscrowInitializedEvent {
+    pub project_id: u64,
+    pub total_amount: u64,
+    pub mint: Pubkey,
+}
+
+#[event]
 pub struct DisputeRaisedEvent {
     pub dispute_id: u64,
     pub project_id: u64,

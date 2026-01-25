@@ -103,12 +103,9 @@ export default function SignInPage() {
                   <div className="w-full border-t border-gray-200 dark:border-slate-700" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white dark:bg-slate-800 text-gray-500">Or continue with</span>
+                  <span className="px-2 bg-white dark:bg-slate-800 text-gray-500">Secure Solana Authentication</span>
                 </div>
               </div>
-              <Button fullWidth variant="outline" className="justify-center">
-                View Demo Mode
-              </Button>
             </div>
 
             <p className="text-center text-xs text-gray-500">

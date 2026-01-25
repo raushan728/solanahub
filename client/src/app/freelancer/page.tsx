@@ -8,26 +8,67 @@ import {
   CurrencyDollarIcon, 
   BriefcaseIcon, 
   StarIcon, 
-  CheckCircleIcon
+  LockClosedIcon
 } from '@heroicons/react/24/outline';
 
+import { useWallet } from '@solana/wallet-adapter-react';
+
 export default function FreelancerDashboard() {
+  const { publicKey } = useWallet();
+  
   const stats = [
-    { label: 'Total Earnings', value: '$8,250', change: '+15%', icon: CurrencyDollarIcon },
-    { label: 'Active Jobs', value: '2', change: '0', icon: BriefcaseIcon },
-    { label: 'Success Score', value: '98%', change: '+2%', icon: StarIcon },
-    { label: 'Completed', value: '12', change: '+1', icon: CheckCircleIcon },
+    { label: 'Total Earnings', value: '$12,450', change: '+12%', icon: CurrencyDollarIcon },
+    { label: 'Locked in Escrow', value: '$3,200', change: '2 Jobs', icon: LockClosedIcon },
+    { label: 'Active Jobs', value: '3', change: '+1', icon: BriefcaseIcon },
+    { label: 'Success Score', value: '98%', change: 'Top Rated', icon: StarIcon },
   ];
 
   const activeJobs = [
-    { id: 1, title: 'NFT Marketplace Frontend', client: 'Web3 Ventures', budget: '$4,000', deadline: '3 days left', progress: 75 },
-    { id: 2, title: 'Token Staking UI', client: 'DeFi Pro', budget: '$1,500', deadline: '1 week left', progress: 30 },
+    {
+      id: 1,
+      title: "DeFi Landing Page",
+      client: "Solana DeFi Protocol",
+      budget: "$2,500",
+      deadline: "2 days left",
+      progress: 75,
+      milestone: "Frontend Integration"
+    },
+    {
+      id: 2,
+      title: "Rust Smart Contract Review",
+      client: "NFT Marketplace",
+      budget: "$500",
+      deadline: "5 days left",
+      progress: 30,
+      milestone: "Initial Audit"
+    }
   ];
 
   const recommendedJobs = [
-    { id: 101, title: 'Rust Smart Contract Dev', budget: '$5,000', type: 'Fixed Price', posted: '2h ago' },
-    { id: 102, title: 'React/Next.js Expert', budget: '$60/hr', type: 'Hourly', posted: '5h ago' },
-    { id: 103, title: 'Solana Wallet Integration', budget: '$2,000', type: 'Fixed Price', posted: '1d ago' },
+    {
+      id: 101,
+      title: "Build NFT Staking UI",
+      budget: "$1,800 - $2,500",
+      type: "Fixed Price",
+      posted: "2 hours ago",
+      skills: ["React", "Solana"]
+    },
+    {
+      id: 102,
+      title: "Integrate Pyth Oracle",
+      budget: "$800",
+      type: "Micro-task",
+      posted: "4 hours ago",
+      skills: ["Rust", "Oracle"]
+    },
+    {
+      id: 103,
+      title: "Design Tokenomics Dashboard",
+      budget: "$3,000",
+      type: "Design",
+      posted: "1 day ago",
+      skills: ["Figma", "UI/UX"]
+    }
   ];
 
   return (
@@ -35,9 +76,11 @@ export default function FreelancerDashboard() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Freelancer Dashboard</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Welcome back, Sarah</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Welcome back, {publicKey ? `${publicKey.toString().slice(0, 4)}...${publicKey.toString().slice(-4)}` : 'Freelancer'}
+          </p>
         </div>
-        <Link href="/freelancer/profile/edit">
+        <Link href="/freelancer/settings">
           <Button variant="outline">Edit Profile</Button>
         </Link>
       </div>
@@ -57,9 +100,9 @@ export default function FreelancerDashboard() {
                   <stat.icon className="w-5 h-5" />
                 </div>
                 <span className={`text-xs font-medium px-2 py-1 rounded-full ${
-                  stat.change.startsWith('+') 
+                  stat.change.includes('+') 
                     ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+                    : 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                 }`}>
                   {stat.change}
                 </span>
@@ -91,6 +134,9 @@ export default function FreelancerDashboard() {
               </div>
               
               <div className="space-y-4">
+                {activeJobs.length === 0 && (
+                   <div className="text-center py-10 text-gray-500 text-sm">No active jobs</div>
+                )}
                 {activeJobs.map((job) => (
                   <div key={job.id} className="p-4 border rounded-lg border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/50">
                     <div className="flex justify-between items-start mb-2">
@@ -100,12 +146,26 @@ export default function FreelancerDashboard() {
                         </div>
                         <span className="text-sm font-bold text-gray-900 dark:text-white">{job.budget}</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs mt-3">
-                        <span className="text-orange-500 font-medium">{job.deadline}</span>
-                        <span className="text-gray-500">{job.progress}% Complete</span>
+                    
+                    <div className="mt-3 mb-2">
+                       <div className="flex justify-between text-xs mb-1 text-gray-500">
+                          <span>{job.milestone}</span>
+                          <span>{job.progress}%</span>
+                       </div>
+                       <div className="w-full h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                          <div className="h-full bg-primary-600 rounded-full" style={{ width: `${job.progress}%` }} />
+                       </div>
                     </div>
-                    <div className="mt-2 text-right">
-                        <Button size="sm" variant="outline">Update</Button>
+
+                    <div className="flex items-center justify-between mt-4">
+                        <span className={`text-xs font-medium px-2 py-1 rounded ${
+                           job.deadline.includes('days') ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/20 dark:text-orange-400' : 'bg-red-100 text-red-700'
+                        }`}>
+                          {job.deadline}
+                        </span>
+                        <Link href={`/freelancer/submit/${job.id}`}>
+                           <Button size="sm" variant="outline">Submit Work</Button>
+                        </Link>
                     </div>
                   </div>
                 ))}
@@ -122,22 +182,27 @@ export default function FreelancerDashboard() {
             <Card className="h-full">
               <div className="flex items-center justify-between mb-6">
                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">Recommended for you</h3>
-                 <Link href="/freelancer/jobs" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
+                 <Link href="/freelancer/browse-projects" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
                    Browse all
                  </Link>
               </div>
               
               <div className="space-y-4">
+                {recommendedJobs.length === 0 && (
+                   <div className="text-center py-10 text-gray-500 text-sm">No recommended jobs found</div>
+                )}
                 {recommendedJobs.map((job) => (
-                  <div key={job.id} className="p-4 border rounded-lg border-gray-100 dark:border-slate-800 hover:border-primary-500 transition-colors cursor-pointer">
+                  <div key={job.id} className="p-4 border rounded-lg border-gray-100 dark:border-slate-800 hover:border-primary-500 transition-colors cursor-pointer group">
                     <div className="flex justify-between items-start mb-1">
-                        <h4 className="font-semibold text-sm text-primary-600 dark:text-primary-400">{job.title}</h4>
-                        <span className="text-sm font-bold">{job.budget}</span>
+                        <h4 className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-primary-600 transition-colors">{job.title}</h4>
+                        <span className="text-sm font-bold text-gray-700 dark:text-gray-300">{job.budget}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-gray-500 mt-2">
+                    <div className="flex flex-wrap gap-2 text-xs text-gray-500 mt-2">
                         <span className="px-2 py-0.5 bg-gray-100 dark:bg-slate-800 rounded">{job.type}</span>
-                        <span>•</span>
-                        <span>{job.posted}</span>
+                        {job.skills.map(skill => (
+                           <span key={skill} className="px-2 py-0.5 bg-gray-100 dark:bg-slate-800 rounded">{skill}</span>
+                        ))}
+                        <span className="ml-auto text-gray-400">{job.posted}</span>
                     </div>
                   </div>
                 ))}

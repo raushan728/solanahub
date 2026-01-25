@@ -10,10 +10,12 @@ export const createUser = async (
   res: Response,
 ): Promise<void> => {
   try {
-    const { walletAddress, role } = req.body;
+    const { walletAddress, role, email } = req.body;
 
-    if (!walletAddress || !role) {
-      res.status(400).json({ message: "Missing walletAddress or role" });
+    if (!walletAddress || !role || !email) {
+      res
+        .status(400)
+        .json({ message: "Missing walletAddress, role, or email" });
       return;
     }
 
@@ -27,6 +29,7 @@ export const createUser = async (
     user = new User({
       publicKey: walletAddress,
       role,
+      email,
       username: `User_${walletAddress.slice(0, 6)}`, // Default username
     });
 

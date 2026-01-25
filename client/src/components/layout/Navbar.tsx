@@ -8,10 +8,12 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import Button from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import WalletButton from '@/components/wallet/WalletButton';
+import { useWallet } from '@solana/wallet-adapter-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { connected } = useWallet();
 
   const navigation = [
     { name: 'How it Works', href: '/how-it-works' },
@@ -61,7 +63,9 @@ export default function Navbar() {
             {/* Wallet Button */}
             <WalletButton />
             <Link href="/auth/signin">
-              <Button size="sm">Sign In</Button>
+              <Button size="sm">
+                {connected ? "Dashboard" : "Sign In"}
+              </Button>
             </Link>
           </div>
 
@@ -109,7 +113,7 @@ export default function Navbar() {
               <div className="pt-4 flex flex-col gap-3">
                 <WalletButton className="!w-full !justify-center" />
                 <Link href="/auth/signin" onClick={() => setIsOpen(false)}>
-                  <Button fullWidth>Sign In</Button>
+                  <Button fullWidth>{connected ? "Dashboard" : "Sign In"}</Button>
                 </Link>
               </div>
             </div>

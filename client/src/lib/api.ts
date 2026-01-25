@@ -18,7 +18,14 @@ export async function apiPost(endpoint: string, data: any) {
   });
 
   if (!response.ok) {
-    throw new Error(`API Error: ${response.statusText}`);
+    let errorMessage = response.statusText;
+    try {
+      const errorData = await response.json();
+      if (errorData.message) errorMessage = errorData.message;
+    } catch (e) {
+      // Ignore json parse error
+    }
+    throw new Error(errorMessage);
   }
 
   return response.json();

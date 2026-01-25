@@ -1,12 +1,13 @@
 'use client';
 
-import { HTMLMotionProps, motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { forwardRef } from 'react';
+import { motion, HTMLMotionProps } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 interface CardProps extends HTMLMotionProps<"div"> {
   hover?: boolean;
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  children?: React.ReactNode;
 }
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -33,7 +34,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
           paddings[padding],
           className
         )}
-        {...props}
+        {...(props as any)}
       >
         {children}
       </motion.div>

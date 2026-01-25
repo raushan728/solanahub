@@ -1,12 +1,28 @@
 'use client';
 
+import { useState } from 'react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
-import { useTheme } from '@/lib/theme-provider';
+import Switch from '@/components/ui/Switch';
+import toast from 'react-hot-toast';
 
 export default function SettingsPage() {
-  const { theme, setTheme } = useTheme();
+  const [emailNotifications, setEmailNotifications] = useState(true);
+  const [messageAlerts, setMessageAlerts] = useState(true);
+
+  const handleEmailToggle = (checked: boolean) => {
+    setEmailNotifications(checked);
+    toast.success(`Email notifications ${checked ? 'enabled' : 'disabled'}`);
+  };
+
+  const handleMessageToggle = (checked: boolean) => {
+    setMessageAlerts(checked);
+    toast.success(`Message alerts ${checked ? 'enabled' : 'disabled'}`);
+    if (checked) {
+       toast("You will now receive alerts for new messages.", { icon: '🔔' });
+    }
+  };
 
   return (
     <div className="max-w-4xl space-y-6">
@@ -30,16 +46,24 @@ export default function SettingsPage() {
           <h2 className="text-lg font-bold mb-4">Notifications</h2>
           <div className="space-y-4">
               <div className="flex items-center justify-between">
-                  <span>Email Notifications</span>
-                  <div className="w-10 h-6 bg-primary-600 rounded-full relative cursor-pointer">
-                      <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                  <div>
+                    <span className="block font-medium">Email Notifications</span>
+                    <span className="text-sm text-gray-500">Receive emails about new projects and messages</span>
                   </div>
+                  <Switch 
+                    checked={emailNotifications} 
+                    onChange={handleEmailToggle} 
+                  />
               </div>
               <div className="flex items-center justify-between">
-                  <span>New Message Alerts</span>
-                  <div className="w-10 h-6 bg-primary-600 rounded-full relative cursor-pointer">
-                      <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                  <div>
+                    <span className="block font-medium">New Message Alerts</span>
+                    <span className="text-sm text-gray-500">Get notified when you receive a message in dashboard</span>
                   </div>
+                  <Switch 
+                    checked={messageAlerts} 
+                    onChange={handleMessageToggle} 
+                  />
               </div>
           </div>
       </Card>

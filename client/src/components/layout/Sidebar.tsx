@@ -13,7 +13,7 @@ import {
   Cog6ToothIcon
 } from '@heroicons/react/24/outline';
 
-const navigation = [
+const clientNavigation = [
   { name: 'Overview', href: '/dashboard/client', icon: HomeIcon },
   { name: 'My Projects', href: '/dashboard/client/projects', icon: BriefcaseIcon },
   { name: 'Freelancers', href: '/dashboard/client/freelancers', icon: UserGroupIcon },
@@ -22,9 +22,20 @@ const navigation = [
   { name: 'Settings', href: '/dashboard/client/settings', icon: Cog6ToothIcon },
 ];
 
+const freelancerNavigation = [
+  { name: 'Overview', href: '/freelancer', icon: HomeIcon },
+  { name: 'Active Jobs', href: '/freelancer/projects', icon: BriefcaseIcon },
+  { name: 'Find Work', href: '/freelancer/jobs', icon: UserGroupIcon }, // Reusing Icon for now or find better
+  { name: 'Earnings', href: '/freelancer/earnings', icon: BanknotesIcon }, // speculative path
+  { name: 'Settings', href: '/freelancer/settings', icon: Cog6ToothIcon },
+];
+
 export default function Sidebar() {
   const pathname = usePathname();
   const { publicKey } = useWallet();
+
+  const isFreelancer = pathname.startsWith('/freelancer');
+  const navigation = isFreelancer ? freelancerNavigation : clientNavigation;
 
   return (
     <div className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-40 pb-4">
@@ -41,11 +52,11 @@ export default function Sidebar() {
       
       <div className="flex-grow flex flex-col gap-y-1 overflow-y-auto px-4 py-6">
         <div className="text-xs font-semibold leading-6 text-gray-400 uppercase tracking-wider mb-2 px-2">
-          Dashboard
+          {isFreelancer ? 'Freelancer Workspace' : 'Client Dashboard'}
         </div>
         <ul className="space-y-1">
           {navigation.map((item) => {
-            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isActive = pathname === item.href || (item.href !== '/freelancer' && item.href !== '/dashboard/client' && pathname.startsWith(`${item.href}`));
             return (
               <li key={item.name}>
                 <Link
@@ -82,7 +93,7 @@ export default function Sidebar() {
                {publicKey ? `${publicKey.toString().slice(0, 4)}...${publicKey.toString().slice(-4)}` : 'Not Connected'}
              </p>
              <p className="text-xs text-gray-500 truncate">
-                {publicKey ? 'Client Account' : 'Guest'}
+                {publicKey ? (isFreelancer ? 'Freelancer Account' : 'Client Account') : 'Guest'}
              </p>
            </div>
         </div>
