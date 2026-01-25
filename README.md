@@ -56,66 +56,30 @@ _Empowering freelancers and clients with instant payments, transparent escrow, a
 SolanaHub follows a three-tier architecture combining on-chain security with off-chain performance:
 
 ```mermaid
-graph LR
-    %% Define Styles (Professional Color Palette)
-    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
-    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d;
-    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7e22ce;
+graph TD
+    %% Define Styles
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
+    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
+    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px;
 
     %% Client Layer
-    subgraph ClientLayer ["🖥️ Client Layer (Next.js)"]
-        C1[📊 Dashboard]:::client
-        C2[👨‍💼 Freelancer]:::client
-        C3[🗳️ Governance]:::client
-        C4[📱 Feed]:::client
-    end
+    Client[🖥️ Frontend<br/>Next.js App]:::client
 
     %% Backend Layer
-    subgraph BackendLayer ["⚙️ Backend Layer (Node.js/Express)"]
-        B1[🔌 API Controllers]:::backend
-        B2[👁️ Watcher Service]:::backend
-        B3[🔐 Auth Middleware]:::backend
-        B4[💾 MongoDB Models]:::backend
-    end
+    API[⚙️ Backend API<br/>Node.js + Express]:::backend
+    DB[(� MongoDB<br/>Database)]:::backend
+    Watcher[👁️ Event Watcher<br/>Blockchain Sync]:::backend
 
     %% Protocol Layer
-    subgraph ProtocolLayer ["⛓️ Protocol Layer (Solana/Anchor)"]
-        P1[📋 Project Registry]:::protocol
-        P2[🔒 Escrow Logic]:::protocol
-        P3[⚖️ Dispute Voting]:::protocol
-        P4[⭐ Reviews & Rep]:::protocol
-    end
+    Blockchain[⛓️ Solana Blockchain<br/>Smart Contracts]:::protocol
 
-    %% Detailed Connections - Client to Backend
-    C1 -->|Project APIs| B1
-    C1 -->|User Data| B4
-    C2 -->|Profile APIs| B1
-    C2 -->|Auth Requests| B3
-    C3 -->|Vote APIs| B1
-    C4 -->|Feed APIs| B1
-    C4 -->|Post Data| B4
-
-    %% Backend to Protocol
-    B1 -->|Create Project| P1
-    B1 -->|Lock Funds| P2
-    B1 -->|Submit Vote| P3
-    B1 -->|Add Review| P4
-
-    B2 -->|Index Events| P1
-    B2 -->|Monitor Escrow| P2
-    B2 -->|Track Disputes| P3
-    B2 -->|Sync Reviews| P4
-
-    %% Protocol to Backend (Events)
-    P1 -.->|Project Events| B2
-    P2 -.->|Payment Events| B2
-    P3 -.->|Vote Events| B2
-    P4 -.->|Review Events| B2
-
-    %% Backend to Client (Updates)
-    B2 -.->|Real-time Updates| C1
-    B4 -.->|Cached Data| C1
-    B3 -.->|Auth Token| C2
+    %% Main Flow
+    Client -->|API Requests| API
+    API -->|Store Data| DB
+    API -->|Blockchain Calls| Blockchain
+    Blockchain -.->|Events| Watcher
+    Watcher -->|Update| DB
+    DB -.->|Data| Client
 ```
 
 ### Data Flow
