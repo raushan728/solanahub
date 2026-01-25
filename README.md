@@ -55,29 +55,43 @@ _Empowering freelancers and clients with instant payments, transparent escrow, a
 
 SolanaHub follows a three-tier architecture combining on-chain security with off-chain performance:
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     Client Layer (Next.js)                  │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐     │
-│  │Dashboard │  │Freelancer│  │Governance│  │   Feed   │     │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘     │
-└─────────────────────────────────────────────────────────────┘
-                            ↕
-┌─────────────────────────────────────────────────────────────┐
-│                  Backend Layer (Node.js/Express)            │
-│  ┌───────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐    │
-│  │   API     │  │  Watcher │  │   Auth   │  │ MongoDB  │    │
-│  │Controllers│  │ Service  │  │Middleware│  │  Models  │    │
-│  └───────────┘  └──────────┘  └──────────┘  └──────────┘    │
-└─────────────────────────────────────────────────────────────┘
-                            ↕
-┌─────────────────────────────────────────────────────────────┐
-│              Protocol Layer (Solana/Anchor)                 │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐     │
-│  │ Project  │  │  Escrow  │  │ Dispute  │  │ Reviews  │     │
-│  │ Registry │  │  Logic   │  │  Voting  │  │  & Rep   │     │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘     │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+graph TD
+    %% Define Styles (Professional Color Palette)
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
+    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d;
+    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7e22ce;
+
+    %% Client Layer
+    subgraph ClientLayer [Client Layer (Next.js)]
+        direction LR
+        C1[Dashboard]:::client
+        C2[Freelancer]:::client
+        C3[Governance]:::client
+        C4[Feed]:::client
+    end
+
+    %% Backend Layer
+    subgraph BackendLayer [Backend Layer (Node.js/Express)]
+        direction LR
+        B1[API Controllers]:::backend
+        B2[Watcher Service]:::backend
+        B3[Auth Middleware]:::backend
+        B4[MongoDB Models]:::backend
+    end
+
+    %% Protocol Layer
+    subgraph ProtocolLayer [Protocol Layer (Solana/Anchor)]
+        direction LR
+        P1[Project Registry]:::protocol
+        P2[Escrow Logic]:::protocol
+        P3[Dispute Voting]:::protocol
+        P4[Reviews & Rep]:::protocol
+    end
+
+    %% Connections
+    ClientLayer <==> BackendLayer
+    BackendLayer <==> ProtocolLayer
 ```
 
 ### Data Flow
@@ -257,7 +271,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Raushan Kumar**
 
-- GitHub: [@raushan728](https://github.com/raushan728)
+- Telegram: [@raushan_singh_29](https://t.me/raushan_singh_29)
 - Twitter: [@Raushan_090](https://twitter.com/Raushan_090)
 - LinkedIn: [raushan-kumar-807916390](https://linkedin.com/in/raushan-kumar-807916390)
 - Email: raushansinghrajpoot687@gmail.com
