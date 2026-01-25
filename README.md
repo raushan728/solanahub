@@ -18,6 +18,12 @@ _Empowering freelancers and clients with instant payments, transparent escrow, a
 [Tech Stack](#tech-stack)
 [Documentation](#documentation)
 
+---
+
+**[🔗 Live Demo](https://solanahub-hlde7obye-raushansinghrajpoot687-7047s-projects.vercel.app/)**
+
+> **Note:** This is a UI demo only. The demo may be temporarily unavailable at times.
+
 </div>
 
 ---

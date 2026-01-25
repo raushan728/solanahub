@@ -15,6 +15,12 @@ Modern, responsive frontend for SolanaHub decentralized freelance marketplace.
 [Documentation](#documentation)
 [Deployment](#deployment)
 
+---
+
+**[🔗 Live Demo](https://solanahub-hlde7obye-raushansinghrajpoot687-7047s-projects.vercel.app/)**
+
+> **Note:** This is a UI demo only. The demo may be temporarily unavailable at times.
+
 </div>
 
 ---
