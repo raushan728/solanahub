@@ -9,11 +9,11 @@
 
 Modern, responsive frontend for SolanaHub decentralized freelance marketplace.
 
-[Features](#features)
-[Tech Stack](#tech-stack)
-[Getting Started](#getting-started)
-[Documentation](#documentation)
-[Deployment](#deployment)
+ - [Features](#features)
+ - [Tech Stack](#tech-stack)
+ - [Getting Started](#getting-started)
+ - [Documentation](#documentation)
+ - [Deployment](#deployment)
 
 ---
 

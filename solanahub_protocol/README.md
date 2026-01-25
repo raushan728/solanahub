@@ -10,12 +10,12 @@ Solana smart contracts for decentralized freelance marketplace with escrow, mile
 
 **Program ID:** `F65dyNspaW3225BEuJh2W7wnigtdVjxnmeFxXPFr5Rpm`
 
-[Features](#features)
-[Tech Stack](#tech-stack)
-[Getting Started](#getting-started)
-[Program Instructions](#program-instructions)
-[Code Examples](#code-examples)
-[Documentation](#documentation)
+ - [Features](#features)
+ - [Tech Stack](#tech-stack)
+ - [Getting Started](#getting-started)
+ - [Program Instructions](#program-instructions)
+ - [Code Examples](#code-examples)
+ - [Documentation](#documentation)
 
 </div>
 
