@@ -1,49 +1,46 @@
 # SolanaHub Protocol
 
-Decentralized freelance marketplace on Solana with trustless escrow, milestone-based payments, and DAO dispute resolution.
+The on-chain component of **SolanaHub**, powered by the **Anchor Framework**. This program handles the core logic for:
 
-## Features
+- Escrow Management (USDC/SOL)
+- Freelancer/Client Agreements
+- Dispute Resolution
+- Milestone Payments
 
-- **Smart Contract Escrow**: USDC funds locked until milestone approval
-- **Milestone Payments**: Automated release upon deliverable approval
-- **Dispute Resolution**: DAO-style voting by jurors
-- **On-Chain Reputation**: Immutable reviews and ratings
-- **Social Feed**: Portfolio showcase and community engagement
-- **Messaging**: Encrypted on-chain communication
+## ⚙️ Requirements
 
-## Programs
+- Rust (latest stable)
+- Solana CLI 1.18+
+- Anchor CLI 0.30+
 
-- `project_registry`: Project creation and lifecycle management
-- `escrow_manager`: USDC fund locking and release
-- `milestone_controller`: Deliverable tracking and approval
-- `dispute_resolution`: Decentralized arbitration
-- `reputation_system`: Reviews and badges
+## 🚀 Getting Started
 
-## Build
+### 1. Build
+
+Compile the program to BPF code:
 
 ```bash
 anchor build
 ```
 
-## Test
+### 2. Test
+
+Run the full test suite (Local Validator):
 
 ```bash
 anchor test
 ```
 
-## Deploy
+### 3. Deploy (Devnet)
+
+Ensure you have a funded wallet:
 
 ```bash
 anchor deploy --provider.cluster devnet
 ```
 
-## Architecture
+## 📂 Program Structure
 
-- **Blockchain**: Solana (Anchor Framework)
-- **Language**: Rust 1.75+
-- **Testing**: Anchor Test (TypeScript)
-- **Token**: USDC (SPL Token)
-
-## License
-
-MIT
+- `programs/solanahub_protocol/src/lib.rs`: Entry point and instruction logic.
+- `tests/`: TypeScript integration tests for all workflows.
+- `Anchor.toml`: Configuration for different clusters (Localnet, Devnet).

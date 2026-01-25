@@ -163,8 +163,8 @@ export default function FreelancerDashboard() {
                         }`}>
                           {job.deadline}
                         </span>
-                        <Link href={`/freelancer/submit/${job.id}`}>
-                           <Button size="sm" variant="outline">Submit Work</Button>
+                        <Link href={`/freelancer/workspace/${job.id}`}>
+                           <Button size="sm" variant="outline">View & Submit</Button>
                         </Link>
                     </div>
                   </div>

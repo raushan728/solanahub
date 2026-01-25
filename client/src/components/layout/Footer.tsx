@@ -44,11 +44,11 @@ export default function Footer() {
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
               The professional freelance marketplace built on Solana. Trustless, fast, and low fees.
             </p>
-            <div className="flex space-x-4">
-              {/* Social Icons Placeholders */}
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors cursor-pointer" />
-              ))}
+            <div className="flex space-x-3">
+              {/* Mac-style Traffic Lights */}
+              <div className="w-4 h-4 rounded-full bg-red-500 hover:bg-red-600 cursor-pointer shadow-sm transition-transform hover:scale-110" />
+              <div className="w-4 h-4 rounded-full bg-yellow-400 hover:bg-yellow-500 cursor-pointer shadow-sm transition-transform hover:scale-110" />
+              <div className="w-4 h-4 rounded-full bg-green-500 hover:bg-green-600 cursor-pointer shadow-sm transition-transform hover:scale-110" />
             </div>
           </div>
 

@@ -144,9 +144,13 @@ export default function FreelancerProjectsPage() {
                            
                            <div className="flex gap-2">
                              {project.status === 'Active' && (
-                               <Button size="sm" variant="outline">Update Milestone</Button>
+                               <Link href={`/freelancer/workspace/${project.id}`}>
+                                 <Button size="sm" variant="outline">Update Milestone</Button>
+                               </Link>
                              )}
-                             <Button size="sm">View Workspace</Button>
+                             <Link href={`/freelancer/workspace/${project.id}`}>
+                               <Button size="sm">View Workspace</Button>
+                             </Link>
                            </div>
                        </div>
                    </Card>
