@@ -56,30 +56,67 @@ _Empowering freelancers and clients with instant payments, transparent escrow, a
 SolanaHub follows a three-tier architecture combining on-chain security with off-chain performance:
 
 ```mermaid
-graph TD
+graph LR
     %% Define Styles
-    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
-    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
-    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px;
+    classDef frontend fill:#e0f2fe,stroke:#0284c7,stroke-width:3px,color:#000;
+    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:3px,color:#000;
+    classDef blockchain fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#000;
+    classDef database fill:#fef3c7,stroke:#f59e0b,stroke-width:3px,color:#000;
 
-    %% Client Layer
-    Client[🖥️ Frontend<br/>Next.js App]:::client
+    %% Frontend Layer
+    subgraph Frontend["🖥️ FRONTEND LAYER"]
+        UI["Next.js 16 App<br/>React + Tailwind CSS v4"]
+        Wallet["Wallet Adapter<br/>Phantom/Solflare"]
+        Query["React Query<br/>State Management"]
+    end
 
     %% Backend Layer
-    API[⚙️ Backend API<br/>Node.js + Express]:::backend
-    DB[(� MongoDB<br/>Database)]:::backend
-    Watcher[👁️ Event Watcher<br/>Blockchain Sync]:::backend
+    subgraph Backend["⚙️ BACKEND LAYER"]
+        API["Express API<br/>Node.js + TypeScript"]
+        Watcher["Event Watcher<br/>Blockchain Indexer"]
+        Auth["JWT Auth<br/>Wallet Verification"]
+    end
 
-    %% Protocol Layer
-    Blockchain[⛓️ Solana Blockchain<br/>Smart Contracts]:::protocol
+    %% Database Layer
+    subgraph Database["📊 DATABASE LAYER"]
+        MongoDB[("MongoDB Atlas<br/>Projects, Users, Messages")]
+    end
 
-    %% Main Flow
-    Client -->|API Requests| API
-    API -->|Store Data| DB
-    API -->|Blockchain Calls| Blockchain
-    Blockchain -.->|Events| Watcher
-    Watcher -->|Update| DB
-    DB -.->|Data| Client
+    %% Blockchain Layer
+    subgraph Blockchain["⛓️ BLOCKCHAIN LAYER"]
+        Program["Solana Program<br/>Rust + Anchor v0.32"]
+        PDAs["PDAs<br/>Project, Escrow, Milestone"]
+        USDC["USDC Token<br/>Payments"]
+    end
+
+    %% Connections - Frontend to Backend
+    UI -->|"REST API Calls"| API
+    Wallet -->|"Sign Transactions"| Program
+    Query -->|"Fetch Data"| API
+
+    %% Connections - Backend to Database
+    API -->|"CRUD Operations"| MongoDB
+    Watcher -->|"Index Events"| MongoDB
+    Auth -->|"Store Sessions"| MongoDB
+
+    %% Connections - Backend to Blockchain
+    API -->|"Read State"| Program
+    Watcher -->|"Listen Events"| Program
+
+    %% Connections - Blockchain Internal
+    Program -->|"Manage PDAs"| PDAs
+    Program -->|"Transfer Funds"| USDC
+
+    %% Connections - Data Flow Back
+    MongoDB -.->|"Query Results"| API
+    API -.->|"JSON Response"| UI
+    Program -.->|"Emit Events"| Watcher
+
+    %% Apply Styles
+    class UI,Wallet,Query frontend;
+    class API,Watcher,Auth backend;
+    class MongoDB database;
+    class Program,PDAs,USDC blockchain;
 ```
 
 ### Data Flow
