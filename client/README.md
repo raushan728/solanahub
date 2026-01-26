@@ -9,11 +9,11 @@
 
 Modern, responsive frontend for SolanaHub decentralized freelance marketplace.
 
- - [Features](#features)
- - [Tech Stack](#tech-stack)
- - [Getting Started](#getting-started)
- - [Documentation](#documentation)
- - [Deployment](#deployment)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Documentation](#documentation)
+- [Deployment](#deployment)
 
 ---
 
@@ -90,14 +90,37 @@ Access at `http://localhost:3000`
 
 ### Environment Variables
 
-Create `.env.local`:
+Create a `.env.local` file in the `client/` directory with the following variables:
 
-```env
+```bash
+# Solana Network Configuration
+# Public RPC endpoint for client-side blockchain calls
 NEXT_PUBLIC_SOLANA_RPC_URL=https://api.devnet.solana.com
-NEXT_PUBLIC_PROGRAM_ID=F65dyNspaW3225BEuJh2W7wnigtdVjxnmeFxXPFr5Rpm
-NEXT_PUBLIC_NETWORK=devnet
+
+# Solana Program ID
+# Must match the deployed program ID from 'anchor deploy'
+# Update this with your actual program ID after deployment
+NEXT_PUBLIC_PROGRAM_ID=H4R1nUBp4Gfuw9uPZwfrKyTVgP3TrQ2RzMD1puWjqYsY
+
+# Backend API URL
+# URL where your backend server is running
 NEXT_PUBLIC_API_URL=http://localhost:3001
+
+# Network Type
+# Options: devnet | testnet | mainnet-beta
+NEXT_PUBLIC_NETWORK=devnet
 ```
+
+#### Important Notes
+
+- **NEXT*PUBLIC* Prefix**: All environment variables that need to be accessible in the browser must have the `NEXT_PUBLIC_` prefix
+- **Program ID**: Update this after deploying your Solana program with `anchor deploy` command
+- **RPC Endpoints**: For production, consider using dedicated RPC providers:
+  - [Helius](https://www.helius.dev/) - High-performance Solana RPC
+  - [QuickNode](https://www.quicknode.com/) - Enterprise-grade infrastructure
+  - [Alchemy](https://www.alchemy.com/solana) - Developer-friendly platform
+- **API URL**: In production, update this to your deployed backend URL
+- **Network**: Change to `mainnet-beta` for production deployment
 
 ### Available Scripts
 

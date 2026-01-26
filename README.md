@@ -56,66 +56,30 @@ _Empowering freelancers and clients with instant payments, transparent escrow, a
 SolanaHub follows a three-tier architecture combining on-chain security with off-chain performance:
 
 ```mermaid
-graph LR
-    %% Define Styles (Professional Color Palette)
-    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
-    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d;
-    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7e22ce;
+graph TD
+    %% Define Styles
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
+    classDef backend fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
+    classDef protocol fill:#f3e8ff,stroke:#9333ea,stroke-width:2px;
 
     %% Client Layer
-    subgraph ClientLayer ["🖥️ Client Layer (Next.js)"]
-        C1[📊 Dashboard]:::client
-        C2[👨‍💼 Freelancer]:::client
-        C3[🗳️ Governance]:::client
-        C4[📱 Feed]:::client
-    end
+    Client[🖥️ Frontend<br/>Next.js App]:::client
 
     %% Backend Layer
-    subgraph BackendLayer ["⚙️ Backend Layer (Node.js/Express)"]
-        B1[🔌 API Controllers]:::backend
-        B2[👁️ Watcher Service]:::backend
-        B3[🔐 Auth Middleware]:::backend
-        B4[💾 MongoDB Models]:::backend
-    end
+    API[⚙️ Backend API<br/>Node.js + Express]:::backend
+    DB[(� MongoDB<br/>Database)]:::backend
+    Watcher[👁️ Event Watcher<br/>Blockchain Sync]:::backend
 
     %% Protocol Layer
-    subgraph ProtocolLayer ["⛓️ Protocol Layer (Solana/Anchor)"]
-        P1[📋 Project Registry]:::protocol
-        P2[🔒 Escrow Logic]:::protocol
-        P3[⚖️ Dispute Voting]:::protocol
-        P4[⭐ Reviews & Rep]:::protocol
-    end
+    Blockchain[⛓️ Solana Blockchain<br/>Smart Contracts]:::protocol
 
-    %% Detailed Connections - Client to Backend
-    C1 -->|Project APIs| B1
-    C1 -->|User Data| B4
-    C2 -->|Profile APIs| B1
-    C2 -->|Auth Requests| B3
-    C3 -->|Vote APIs| B1
-    C4 -->|Feed APIs| B1
-    C4 -->|Post Data| B4
-
-    %% Backend to Protocol
-    B1 -->|Create Project| P1
-    B1 -->|Lock Funds| P2
-    B1 -->|Submit Vote| P3
-    B1 -->|Add Review| P4
-
-    B2 -->|Index Events| P1
-    B2 -->|Monitor Escrow| P2
-    B2 -->|Track Disputes| P3
-    B2 -->|Sync Reviews| P4
-
-    %% Protocol to Backend (Events)
-    P1 -.->|Project Events| B2
-    P2 -.->|Payment Events| B2
-    P3 -.->|Vote Events| B2
-    P4 -.->|Review Events| B2
-
-    %% Backend to Client (Updates)
-    B2 -.->|Real-time Updates| C1
-    B4 -.->|Cached Data| C1
-    B3 -.->|Auth Token| C2
+    %% Main Flow
+    Client -->|API Requests| API
+    API -->|Store Data| DB
+    API -->|Blockchain Calls| Blockchain
+    Blockchain -.->|Events| Watcher
+    Watcher -->|Update| DB
+    DB -.->|Data| Client
 ```
 
 ### Data Flow
@@ -166,9 +130,9 @@ cd ..
 # Install dependencies
 npm install
 
-# Configure environment variables
+# Configure environment variables (see Environment Configuration section below)
 cp .env.example .env
-# Edit .env and add your MONGODB_URI and other configurations
+# Edit .env and add your configurations
 
 # Start development server
 npm run dev
@@ -179,6 +143,11 @@ npm run dev
 ```bash
 cd client
 npm install
+
+# Configure frontend environment
+cp .env.local.example .env.local
+# Edit .env.local with your configurations
+
 npm run dev
 ```
 
@@ -192,194 +161,65 @@ http://localhost:3000
 
 ---
 
-## Tech Stack
+## Environment Configuration
 
-### Blockchain Layer
+### Backend Environment Variables (Root `.env`)
 
-- **[Solana](https://solana.com)** - High-performance blockchain (Devnet deployment)
-- **[Anchor Framework](https://www.anchor-lang.com)** - Solana program development framework (v0.30+)
-- **[Rust](https://www.rust-lang.org)** - Systems programming language for smart contracts
-
-### Backend Layer
-
-- **[Node.js](https://nodejs.org)** - JavaScript runtime (v18+)
-- **[Express.js](https://expressjs.com)** - Web application framework
-- **[TypeScript](https://www.typescriptlang.org)** - Type-safe JavaScript (v5.0+)
-- **[MongoDB](https://www.mongodb.com)** - NoSQL database for indexing and caching
-- **[Mongoose](https://mongoosejs.com)** - MongoDB object modeling
-- **[@solana/web3.js](https://solana-labs.github.io/solana-web3.js/)** - Solana JavaScript API
-
-### Frontend Layer
-
-- **[Next.js 16](https://nextjs.org)** - React framework with App Router
-- **[React](https://react.dev)** - UI component library
-- **[Tailwind CSS v4](https://tailwindcss.com)** - Utility-first CSS framework
-- **[Framer Motion](https://www.framer.com/motion/)** - Animation library
-- **[React Query](https://tanstack.com/query)** - Data fetching and state management
-
-### Development Tools
-
-- **[Anchor](https://www.anchor-lang.com)** - Testing and deployment
-- **[tsx](https://github.com/esbuild-kit/tsx)** - TypeScript execution
-- **[dotenv](https://github.com/motdotla/dotenv)** - Environment variable management
-
----
-
-## Project Structure
-
-```
-solanahub/
-├── solanahub_protocol/    # Solana Smart Contracts (Rust/Anchor)
-├── src/                   # Backend API (Node.js/Express)
-├── client/                # Frontend (Next.js)
-└── package.json           # Dependencies
-```
-
----
-
-## Documentation
-
-### Smart Contract Instructions
-
-The Solana program (`solanahub_protocol`) provides the following instructions:
-
-- `initialize` - Initialize global state
-- `create_project` - Create a new freelance project
-- `assign_freelancer` - Assign freelancer to project
-- `initialize_escrow` - Lock funds in escrow
-- `create_milestone` - Define project milestones
-- `submit_deliverable` - Submit milestone deliverable
-- `approve_milestone` - Approve completed milestone
-- `reject_milestone` - Reject milestone submission
-- `release_milestone` - Release milestone payment
-- `process_auto_release` - Auto-release after timeout
-- `raise_dispute` - Initiate dispute resolution
-- `cast_vote` - Vote on dispute outcome
-- `submit_review` - Submit project review
-- `create_post` - Create social feed post
-- `like_post` - Like a post
-- `send_message` - Send encrypted message
-- `stake` - Stake platform tokens
-
-### API Endpoints
-
-Backend API provides RESTful endpoints for:
-
-- Project management and search
-- User profiles and authentication
-- Notifications and messaging
-- Social feed and interactions
-- Blockchain event indexing
-
----
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## Maintainer
-
-**Raushan Kumar**
-
-- Telegram: [@raushan_singh_29](https://t.me/raushan_singh_29)
-- Twitter: [@Raushan_090](https://twitter.com/Raushan_090)
-- LinkedIn: [raushan-kumar-807916390](https://linkedin.com/in/raushan-kumar-807916390)
-- Email: raushansinghrajpoot687@gmail.com
-
----
-
-<div align="center">
-
-**Built on Solana**
-
-</div>    DB -.->|Data| Client
-```
-
-### Data Flow
-
-1. **Project Creation** → Client signs transaction → Protocol initializes PDA → Event emitted
-2. **Indexing** → Watcher service detects event → Updates MongoDB → API serves to frontend
-3. **Milestone Release** → Protocol verifies conditions → Transfers USDC from escrow PDA → Updates state
-4. **Dispute Resolution** → Community votes → Smart contract tallies → Automated fund distribution
-
----
-
-## Getting Started
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **Rust & Cargo** Latest stable ([Install](https://www.rust-lang.org/tools/install))
-- **Solana CLI** ([Install Guide](https://docs.solana.com/cli/install-solana-cli-tools))
-- **Anchor Framework** 0.30+ ([Install](https://www.anchor-lang.com/docs/installation))
-- **MongoDB** Local or cloud instance ([MongoDB Atlas](https://www.mongodb.com/cloud/atlas))
-
-### Installation
-
-1. **Clone the repository**
+Create a `.env` file in the root directory with the following variables:
 
 ```bash
-git clone https://github.com/raushan728/solanahub.git
-cd solanahub
+# Solana Network Configuration
+# CRITICAL: Use HTTP endpoint for RPC calls, NOT WebSocket
+SOLANA_RPC_URL=https://api.devnet.solana.com
+SOLANA_WS_URL=wss://api.devnet.solana.com
+
+# MongoDB Database
+# Get your connection string from MongoDB Atlas (https://www.mongodb.com/cloud/atlas)
+MONGODB_URI=mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/?appName=Cluster0
+
+# Server Configuration
+PORT=3001                    # Backend API server port
+NODE_ENV=development         # Environment: development | production | test
+
+# Solana Program
+# Your deployed program ID from 'anchor deploy'
+SOLANA_PROGRAM_ID=H4R1nUBp4Gfuw9uPZwfrKyTVgP3TrQ2RzMD1puWjqYsY
+
+# Frontend URL (for CORS)
+FRONTEND_URL=http://localhost:3000
 ```
 
-2. **Setup Solana Program (Smart Contracts)**
+### Frontend Environment Variables (Client `.env.local`)
+
+Create a `.env.local` file in the `client/` directory:
 
 ```bash
-cd solanahub_protocol
-anchor build
-anchor deploy --provider.cluster devnet
-anchor test
+# Solana Network
+# Public RPC endpoint for client-side blockchain calls
+NEXT_PUBLIC_SOLANA_RPC_URL=https://api.devnet.solana.com
+
+# Solana Program ID
+# Must match the deployed program ID
+NEXT_PUBLIC_PROGRAM_ID=H4R1nUBp4Gfuw9uPZwfrKyTVgP3TrQ2RzMD1puWjqYsY
+
+# Backend API URL
+# URL where your backend server is running
+NEXT_PUBLIC_API_URL=http://localhost:3001
+
+# Network Type
+# Options: devnet | testnet | mainnet-beta
+NEXT_PUBLIC_NETWORK=devnet
 ```
 
-3. **Setup Backend Server**
+### Important Notes
 
-```bash
-# Return to root directory
-cd ..
-
-# Install dependencies
-npm install
-
-# Configure environment variables
-cp .env.example .env
-# Edit .env and add your MONGODB_URI and other configurations
-
-# Start development server
-npm run dev
-```
-
-4. **Setup Frontend Application**
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-5. **Access the application**
-
-Open your browser and navigate to:
-
-```
-http://localhost:3000
-```
+- **MongoDB URI**: Replace with your actual MongoDB connection string from [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+- **Program ID**: Update after deploying your Solana program with `anchor deploy`
+- **RPC Endpoints**: For production, consider using dedicated RPC providers like:
+  - [Helius](https://www.helius.dev/)
+  - [QuickNode](https://www.quicknode.com/)
+  - [Alchemy](https://www.alchemy.com/solana)
+- **Environment Prefixes**: Next.js requires `NEXT_PUBLIC_` prefix for client-side environment variables
 
 ---
 
