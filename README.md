@@ -359,17 +359,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## Maintainer
-
-**Raushan Kumar**
-
-- Telegram: [@raushan_singh_29](https://t.me/raushan_singh_29)
-- Twitter: [@Raushan_090](https://twitter.com/Raushan_090)
-- LinkedIn: [raushan-kumar-807916390](https://linkedin.com/in/raushan-kumar-807916390)
-- Email: raushansinghrajpoot687@gmail.com
-
----
-
 <div align="center">
 
 **Built on Solana**
